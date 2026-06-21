@@ -1,0 +1,24 @@
+# Dependencies
+10_source-code/node_modules/
+**/node_modules/
+
+# Test artifacts / reports
+10_source-code/test-results/
+10_source-code/playwright-report/
+10_source-code/playwright-report-smoke/
+10_source-code/playwright-report-regression/
+10_source-code/playwright/.cache/
+
+# Logs
+*.log
+
+# Env / local
+.env.local
+.env
+.DS_Store
+.idea/
+.vscode/settings.json
+
+# Claude local
+.claude/
+.playwright-mcp/
