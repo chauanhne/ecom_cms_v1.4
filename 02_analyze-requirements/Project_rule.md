@@ -20,7 +20,7 @@
 - Regression
 
 ## 4. Ngôn ngữ (Language)
-- Nội dung test case, mô tả, bước thực hiện: **Tiếng Việt**
+- Nội dung test case, mô tả, bước thực hiện, các thông báo trả ra trên terminal khi làm việc: **Tiếng Việt**
 - Thuật ngữ kỹ thuật, keywords, status: **Tiếng Anh**
 
 ## 5. Automation
@@ -60,6 +60,40 @@ req_notation: none
 # Cấu trúc = sheet (module) > STT/block UI > row. Traceability dùng:
 #   DOC-v1.0-01 sheet "<tên sheet>" · row <N> (STT <x> / block <tên>)
 # Cột "Maps (Ref DOC)" trong traceability để "—"; dựa vào cột DOC §section.
+#
+# [addendum 2026-06-23 by analyze-requirements --delta v1.3]
+# Doc DOC-v1.3-01 ([Sprint V1.3] Product-Promotion Content.docx) CÓ dùng nhãn "BR-xx"
+# trong khối Business Rules, NHƯNG BR-xx reset/lặp lại theo từng chức năng (§1, §2, §3, §4)
+# → KHÔNG phải ID toàn cục, không dùng làm khóa truy vết duy nhất.
+# Traceability v1.3 dùng định vị: DOC-v1.3-01 §<chức năng> · BR-xx  HOẶC  §<chức năng> · field STT <n>.
+# req_notation toàn dự án giữ = none (mỗi DOC tự mô tả cách định vị trong traceability của version đó).
+#
+# [addendum 2026-06-29 by analyze-requirements — module VOU (Auto Voucher), 00_input/v1.3/auto_voucher/]
+# DOC-v1.3-02 (FCP_ver_v1.3_Auto Voucher_Checkout.docx) CÓ dùng nhãn UCn (UC1..UC5) + AC-0x.
+#   → AC-0x reset/lặp theo từng UC (không phải ID toàn cục). Định vị: DOC-v1.3-02 §UCn · AC-0x.
+# DOC-v1.3-03 (Ecom_ISC_v1.1_ui_analysis.docx) KHÔNG đánh số → định vị:
+#   DOC-v1.3-03 §<mục II/III/IV...> / Frame Fx / Case Cx / Note Nx / MISSING Mxx.
+# req_notation toàn dự án vẫn = none.
+#
+# [addendum 2026-07-02 by analyze-requirements — module CO (Checkout Address Type), 00_input/v1.3/Checkout/]
+# DOC-v1.3-04 (v1.3 luong checkout.odt) KHÔNG đánh số — chủ yếu 3 ảnh UI + 3 ghi chú text.
+#   → Định vị: DOC-v1.3-04 · Ảnh <n> (1=Nhà riêng, 2=Chung cư, 3=Chung cư lỗi validation)
+#            HOẶC DOC-v1.3-04 · ghi chú <n> (1=maxlength, 2/3=billing policy net/khác-net).
+# req_notation toàn dự án vẫn = none.
+#
+# [addendum 2026-07-06 by analyze-requirements — module CAM delta (Install-Support), 00_input/v1.3/Checkout/]
+# DOC-v1.3-05 ("Mô tả luồng checkout tongdaiwifi 0607.xlsx", sheet "Đăng ký camera") KHÔNG đánh số.
+#   → Định vị: DOC-v1.3-05 · B<n> (B1 chi tiết gói / B2 thanh toán / B3 hoàn tất)
+#            HOẶC DOC-v1.3-05 · Ảnh <n> (1=chi tiết gói, 2=hoàn tất online-success, 3=checkout đầy đủ, 4=cận cảnh radio hình thức lắp đặt).
+# req_notation toàn dự án vẫn = none.
+#
+# [addendum 2026-07-20 by analyze-requirements — module CMS (Content Management System), 00_input/v1.4/]
+# DOC-v1.4-01 (URD_CMS_v1.4.pdf, mã nội bộ "PRD-CMS-01") CÓ dùng nhãn "BR-xx" trong khối Business Rules,
+#   NHƯNG BR-xx reset/lặp lại theo từng chức năng (§III.1 LDP có BR01-11 riêng, §III.2 TAG có BR01-04 riêng,
+#   §III.3 USER có BR01-05 riêng, §III.4 RBAC có BR01-03 riêng) → KHÔNG phải ID toàn cục, giống pattern DOC-v1.3-01.
+# Traceability v1.4 dùng định vị: DOC-v1.4-01 §<chức năng>.<a/b/c> · BRxx  HOẶC  §<chức năng>.c · STT<n>
+#   HOẶC §VI.A STT<n> (thư viện component) / §VI.B.<n> (template chi tiết).
+# req_notation toàn dự án vẫn = none.
 
 ## 10. Custom Rules
 > Để trống — bổ sung quy tắc riêng của dự án tại đây.

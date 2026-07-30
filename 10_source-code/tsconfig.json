@@ -15,7 +15,8 @@
     "paths": {
       "@pages/*": ["src/pages/*"],
       "@utils/*": ["src/utils/*"],
-      "@tests/*": ["src/tests/*"]
+      "@tests/*": ["src/tests/*"],
+      "@data/*": ["src/data/*"]
     }
   },
   "include": ["src/**/*", "playwright.config.ts", "playwright-suites/**/*"],

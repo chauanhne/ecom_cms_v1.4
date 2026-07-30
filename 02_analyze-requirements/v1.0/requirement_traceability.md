@@ -13,7 +13,7 @@
 | REQ-COMMON-001 | — | sheet "Rule common" · row 2 (STT 1.0 Họ tên) | SC-COMMON-001, -002, -003, -004, -005 | C-COMMON-002 |
 | REQ-COMMON-002 | — | sheet "Rule common" · row 3 (STT 2.0 SĐT) | SC-COMMON-006, -007, -008, -009 | C-COMMON-003 |
 | REQ-COMMON-003 | — | sheet "Rule common" · row 4 (STT 3.0 Tỉnh/TP) | SC-COMMON-010, -011 | — |
-| REQ-COMMON-004 | — | sheet "Rule common" · row 5 (STT 4.0 Phường/Xã) | SC-COMMON-012, -013, -014, -015 | C-COMMON-001, C-COMMON-004 |
+| REQ-COMMON-004 | — | sheet "Rule common" · row 5 (STT 4.0 Phường/Xã) | SC-COMMON-012, -013, -014, -015 | C-COMMON-001 (✅ RESOLVED), C-COMMON-004 |
 | REQ-COMMON-005 | — | sheet "Rule common" · row 6 (STT 5.0 Tên đường) | SC-COMMON-016, -017 | — |
 | REQ-COMMON-006 | — | sheet "Rule common" · row 7 (STT 6.0 Số nhà) | SC-COMMON-018, -019, -005 | — |
 | REQ-COMMON-007 | — | sheet "Rule common" · row 8 (Ghi chú) | SC-COMMON-020 | — |
@@ -70,12 +70,13 @@
 
 > Trích nguyên văn đoạn mơ hồ per clarification (quoting-guide EC6). Tóm tắt + status: xem `MEMORY.md §6`.
 
-#### C-COMMON-001 — Thông báo "không có chính sách" chưa có nội dung (BLOCKER)
+#### C-COMMON-001 — Thông báo "không có chính sách" ✅ RESOLVED 2026-07-06
 **Source Quote (ambiguous):**
 > "nếu địa chỉ không có chính sách hiển thị thông báo (bổ sung sau)-> đồng thời đẩy KHTN -> Tắt thông báo quay về homepage (không cho qua bước thanh toán)"
 
 **Source Location:** `DOC-v1.0-01 sheet "Rule common" · row 5 (STT 4.0 Phường/Xã)`
-**Analyst Note:** Nội dung message "(bổ sung sau)" → SC-COMMON-015 verify được hành vi (về homepage, chặn checkout) nhưng expected message Blocked. **BLOCKER** cho generate-tc phần message. Cần BA cung cấp text + định nghĩa "đẩy KHTN" (xem C-COMMON-004).
+**✅ Answer (user confirmed 2026-07-06):** Dialog title "Chưa hỗ trợ chính sách!" + body "Địa chỉ của Quý khách hiện chưa hỗ trợ chính sách cho sản phẩm đang chọn. Nhân viên FPT sẽ liên hệ để tư vấn. Mọi thắc mắc, vui lòng liên hệ 1900 6600 để được giải đáp. Xin cảm ơn!" → về homepage, chặn checkout.
+**Analyst Note:** Message đã chốt → SC-COMMON-015 hết Blocked, expected dùng verbatim. Cơ chế backend "đẩy KHTN" vẫn thuộc C-COMMON-004 (non-blocking). Message tái dùng cho SC-CO-017 (v1.3).
 
 #### C-COMMON-002 — Định nghĩa "chữ" hợp lệ cho Họ tên (non-blocking)
 **Source Quote (ambiguous):**

@@ -1,6 +1,7 @@
 import { Page } from '@playwright/test';
 import { ProductDetailPage } from '@pages/ProductDetailPage';
 import { CheckoutPage } from '@pages/CheckoutPage';
+import { InetCheckoutPage } from '@pages/InetCheckoutPage';
 
 /**
  * SERVICE REGISTRY — "Applicability Matrix as code".
@@ -65,9 +66,15 @@ function singlePageEntry(productPath: string) {
   };
 }
 
-function multiStepNotImplemented(name: string) {
-  return async (): Promise<CheckoutPage> => {
-    throw new Error(`${name}: flow multi-step cần InetCheckoutPage (chưa implement) — xem MEMORY §6 coverage gap.`);
+/** Helper tạo openCheckout cho dịch vụ multi-step (INET: product → Đăng ký ngay → B1 InetCheckoutPage). */
+function multiStepEntry(productPath: string) {
+  return async (page: Page): Promise<CheckoutPage> => {
+    const product = new ProductDetailPage(page);
+    await product.open(productPath);
+    await product.clickRegisterNow();
+    const checkout = new InetCheckoutPage(page);
+    await checkout.waitUntilReady(); // chờ B1 "Thông tin đăng ký" load (Họ tên field)
+    return checkout;
   };
 }
 
@@ -108,7 +115,9 @@ export const INTERNET: ServiceDescriptor = {
   productPath: ProductDetailPage.PATH.internet, flow: 'multi-step',
   fields: { fullName: true, phone: true, address: true, note: true, convertPopup: true },
   payment: { cod: true, online: true },
-  openCheckout: multiStepNotImplemented('Internet'),
+  // MCP-verified VR-004: Tây Ninh/Xã Hiệp Hòa CÓ chính sách cho Internet (khác Camera no-policy
+  // tại cùng địa chỉ) → Internet KHÔNG có no-policy sample xác nhận, để undefined (test-data gap).
+  openCheckout: multiStepEntry(ProductDetailPage.PATH.internet),
 };
 
 export const SERVICES: ServiceDescriptor[] = [CAMERA, ACCESS_POINT, ULTRA_FAST, INTERNET];

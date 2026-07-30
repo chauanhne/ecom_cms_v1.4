@@ -45,7 +45,7 @@ export class ProductDetailPage extends BasePage {
   async increaseQuantity(times = 1): Promise<void> {
     // "+" is the enabled (non-disabled) icon button in the Số lượng group.
     const plus = this.page
-      .locator('xpath=//p[normalize-space()="Số lượng"]/following::button[not(@disabled)][1]');
+      .locator('xpath=//p[normalize-space()="Số lượng"]/following::button[not(@disabled)][1]'); 
     for (let i = 0; i < times; i++) {
       await plus.click();
     }
@@ -65,9 +65,17 @@ export class ProductDetailPage extends BasePage {
     await this.page.waitForURL(/staging\.fpt\.vn\/checkout\//, { timeout: 30_000 });
   }
 
-  /** Click "Đăng ký ngay" → navigates to Internet 3-step checkout (B1 register). */
+  /**
+   * Click "Đăng ký ngay" → navigates to Internet 3-step checkout (B1 register).
+   * This button lives in a scroll-triggered sticky CTA bar whose position never satisfies
+   * Playwright's bounding-box/viewport check — real mouse click AND `{force:true}` both fail
+   * with "Element is outside of the viewport" (RUN-2026-07-16: 15/15 tests failed here on both
+   * attempts). vibe-test (VR-001/VR-002) hit the exact same element and only got it working via
+   * a JS-dispatched click (`evaluate`, not a simulated mouse click) — do the same here: call the
+   * DOM node's `.click()` directly, which needs no bounding-box/viewport check at all.
+   */
   async clickRegisterNow(): Promise<void> {
-    await this.registerNowButton.first().click();
+    await this.registerNowButton.first().evaluate((el) => (el as HTMLElement).click());
     await this.page.waitForURL(/staging\.fpt\.vn\/checkout\//, { timeout: 30_000 });
   }
 

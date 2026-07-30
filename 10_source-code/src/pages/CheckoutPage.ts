@@ -12,6 +12,10 @@ import { AddressOldPopup } from './AddressOldPopup';
  *
  * NOTE (from vibe-test): address dropdowns are custom `div[role="dialog"]` pickers
  * (NOT native <select>). Each opens a dialog with a search <input> + virtualized <p> options.
+ *
+ * + CO v1.3 (2026-07-16): radio "Nhà riêng"/"Chung cư" trên block Địa chỉ lắp đặt — field DÙNG
+ * CHUNG mọi dịch vụ (Internet/Camera/AP/UF), nên đặt ở đây (base class) thay vì lặp lại per-service.
+ * Locators: vibe-locators-latest.md VR-002 (2026-07-06), MCP-verified.
  */
 export class CheckoutPage extends BasePage {
   // ===== Personal info =====
@@ -26,6 +30,14 @@ export class CheckoutPage extends BasePage {
   private readonly note: Locator;
   private readonly oldAddressLink: Locator;
   private readonly deliveryLabel: Locator;
+
+  // ===== CO v1.3 — Nhà riêng / Chung cư =====
+  private readonly nhaRiengRadio: Locator;
+  private readonly chungCuRadio: Locator;
+  private readonly apartmentTrigger: Locator;
+  private readonly toaNha: Locator;
+  private readonly soTang: Locator;
+  private readonly soPhong: Locator;
 
   // ===== Payment + submit =====
   private readonly continueButton: Locator;
@@ -46,6 +58,12 @@ export class CheckoutPage extends BasePage {
     this.note = page.locator('textarea[placeholder^="Gọi cho tôi trước 30 phút"]');
     this.oldAddressLink = page.getByText('Địa chỉ trước sáp nhập', { exact: true });
     this.deliveryLabel = page.getByText('Thời gian giao hàng dự kiến từ 3 đến 7 ngày');
+    this.nhaRiengRadio = page.getByRole('radio', { name: 'Nhà riêng' });
+    this.chungCuRadio = page.getByRole('radio', { name: 'Chung cư' });
+    this.apartmentTrigger = page.getByRole('button', { name: 'Chọn tên chung cư' });
+    this.toaNha = page.locator('input[placeholder="Nhập tên tòa nhà"]');
+    this.soTang = page.locator('input[placeholder="Nhập số tầng"]');
+    this.soPhong = page.locator('input[placeholder="Nhập số phòng"]');
     // Primary CTA label varies by product/state ("Tiếp tục" or "Thanh toán").
     this.continueButton = page.getByRole('button', { name: /^(Tiếp tục|Thanh toán)$/ }).last();
     this.amountToPayBlock = page.locator('div').filter({ hasText: /^Cần thanh toán/ }).last();
@@ -187,6 +205,83 @@ export class CheckoutPage extends BasePage {
     await this.houseNumber.pressSequentially(value);
   }
 
+  async isSoNhaVisible(): Promise<boolean> {
+    return this.houseNumber.isVisible();
+  }
+
+  // ===== CO v1.3 — Nhà riêng / Chung cư (SC-CO-001..017, SC-COMMON-018/020 MODIFIED) =====
+
+  async selectAddressTypeNhaRieng(): Promise<void> {
+    await this.nhaRiengRadio.click();
+  }
+
+  async selectAddressTypeChungCu(): Promise<void> {
+    await this.chungCuRadio.click();
+  }
+
+  async isNhaRiengSelected(): Promise<boolean> {
+    return this.nhaRiengRadio.isChecked();
+  }
+
+  /** True nếu nhóm trường Chung cư (đại diện bởi trigger "Chọn tên chung cư") đang hiển thị. */
+  async isApartmentGroupVisible(): Promise<boolean> {
+    return this.apartmentTrigger.isVisible();
+  }
+
+  /** Mở dropdown "Tên chung cư", tìm theo từ khoá (contain), đọc danh sách option đã lọc. */
+  async searchApartment(query: string): Promise<string[]> {
+    await this.apartmentTrigger.click();
+    await this.dialogSearch.fill(query);
+    await this.page.waitForTimeout(400);
+    return this.readDialogOptions();
+  }
+
+  async selectApartment(name: string): Promise<void> {
+    await this.openPicker(this.apartmentTrigger);
+    await this.searchAndPick(name);
+  }
+
+  /** Text hiện tại của trigger "Chọn tên chung cư" (vd đã chọn thì hiện tên chung cư). */
+  async getApartmentTriggerText(): Promise<string> {
+    return (await this.apartmentTrigger.textContent())?.trim() || '';
+  }
+
+  async enterToaNha(value: string): Promise<void> {
+    await this.toaNha.fill(value);
+  }
+
+  async typeToaNhaSequentially(value: string): Promise<void> {
+    await this.toaNha.pressSequentially(value);
+  }
+
+  async getToaNhaValue(): Promise<string> {
+    return this.toaNha.inputValue();
+  }
+
+  async enterSoTang(value: string): Promise<void> {
+    await this.soTang.fill(value);
+  }
+
+  async typeSoTangSequentially(value: string): Promise<void> {
+    await this.soTang.pressSequentially(value);
+  }
+
+  async getSoTangValue(): Promise<string> {
+    return this.soTang.inputValue();
+  }
+
+  async enterSoPhong(value: string): Promise<void> {
+    await this.soPhong.fill(value);
+  }
+
+  async typeSoPhongSequentially(value: string): Promise<void> {
+    await this.soPhong.pressSequentially(value);
+  }
+
+  async getSoPhongValue(): Promise<string> {
+    return this.soPhong.inputValue();
+  }
+
   async enterNote(value: string): Promise<void> {
     await this.note.fill(value);
   }
@@ -218,6 +313,11 @@ export class CheckoutPage extends BasePage {
   /** Select a payment method radio by its visible label. */
   async selectPaymentMethod(label: string): Promise<void> {
     await this.page.getByText(label, { exact: true }).click();
+  }
+
+  /** Locator for a PTTT radio/label by its visible text (use with expect().toBeVisible()). */
+  paymentMethodLocator(label: string): Locator {
+    return this.page.getByText(label, { exact: true });
   }
 
   async clickContinue(): Promise<void> {

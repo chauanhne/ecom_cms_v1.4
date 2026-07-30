@@ -15,6 +15,7 @@
 # Env / local
 .env.local
 .env
+07_environments/accounts.local.json
 .DS_Store
 .idea/
 .vscode/settings.json

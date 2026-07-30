@@ -1,8 +1,9 @@
 # Test Scenario Map — v1.0
 
 ## Tổng quan
-- Tổng số scenarios: 68 (NEW: 68, MODIFIED: 0, CARRIED: 0)
-- Phân bổ priority: P1: 48 | P2: 16 | P3: 4
+- Tổng số scenarios: 70 (NEW: 70, MODIFIED: 0, CARRIED: 0)
+- Phân bổ priority: P1: 49 | P2: 17 | P3: 4
+- Update 2026-07-03: +SC-COMMON-028 (Block Thông tin lắp đặt/khách hàng mirror) + SC-COMMON-029 (Block Thông tin thanh toán) — tách từ REQ tổng hợp per-module (REQ-UF-002/INET-003/AP-002/CAM-002) lên REQ-COMMON-010/011; vá gap block-content không có TC riêng ở UF/AP/CAM.
 
 ## Scenarios — NEW & MODIFIED (chi tiết đầy đủ)
 
@@ -24,7 +25,7 @@
 | SC-COMMON-012 | Phường/Xã | REQ-COMMON-004 | DOC-v1.0-01 | Đã chọn Tỉnh, Phường/Xã chưa chọn | Submit không chọn | Báo lỗi "Vui lòng chọn phường/xã." + border đỏ | P1 | Business Rule | NEW |
 | SC-COMMON-013 | Phường/Xã | REQ-COMMON-004 | DOC-v1.0-01 | Đã chọn Tỉnh + có gói trong giỏ | Chọn Phường/Xã có chính sách giá không đổi | Gọi API chính sách; giữ nguyên giá tại Tạm tính | P1 | Integration | NEW |
 | SC-COMMON-014 | Phường/Xã | REQ-COMMON-004 | DOC-v1.0-01 | Đã chọn Tỉnh + có gói | Chọn Phường/Xã có chính sách giá khác | Gọi API chính sách; cập nhật lại giá tại Tạm tính | P1 | Integration | NEW |
-| SC-COMMON-015 | Phường/Xã | REQ-COMMON-004 | DOC-v1.0-01 | Đã chọn Tỉnh + có gói | Chọn Phường/Xã KHÔNG có chính sách | Hiện thông báo (nội dung TBD — C-COMMON-001) + đẩy KHTN + tắt thông báo → về homepage, chặn checkout | P1 | Business Rule | NEW |
+| SC-COMMON-015 | Phường/Xã | REQ-COMMON-004 | DOC-v1.0-01 | Đã chọn Tỉnh + có gói | Chọn Phường/Xã KHÔNG có chính sách | Hiện dialog "Chưa hỗ trợ chính sách!" + body "Địa chỉ của Quý khách hiện chưa hỗ trợ chính sách cho sản phẩm đang chọn. Nhân viên FPT sẽ liên hệ để tư vấn. Mọi thắc mắc, vui lòng liên hệ 1900 6600 để được giải đáp. Xin cảm ơn!" (✅ C-COMMON-001 chốt 2026-07-06) + đẩy KHTN → Đóng về homepage, chặn checkout | P1 | Business Rule | NEW |
 | SC-COMMON-016 | Tên đường | REQ-COMMON-005 | DOC-v1.0-01 | Đã chọn Phường/Xã, Tên đường chưa chọn | Submit không chọn | Báo lỗi "Vui lòng chọn tên đường." + border đỏ | P1 | Business Rule | NEW |
 | SC-COMMON-017 | Tên đường | REQ-COMMON-005 | DOC-v1.0-01 | Mở dropdown Tên đường | Search contain | Lọc danh sách Tên đường theo Phường/Xã đã chọn | P2 | Functional | NEW |
 | SC-COMMON-018 | Số nhà | REQ-COMMON-006 | DOC-v1.0-01 | Trường Số nhà trống | Submit không nhập | Báo lỗi "Vui lòng nhập số nhà." + border đỏ | P1 | Business Rule | NEW |
@@ -37,6 +38,8 @@
 | SC-COMMON-025 | Popup convert | REQ-COMMON-009 | DOC-v1.0-01 | Mở popup, đang nhập 4 cấp | Convert không thành công (địa chỉ không map được) | btn Xác nhận vẫn disable | P2 | Business Rule | NEW |
 | SC-COMMON-026 | Popup convert | REQ-COMMON-009 | DOC-v1.0-01 | Convert thành công, btn Xác nhận enable | Click btn Xác nhận | Dropdown địa chỉ bên ngoài load theo data tại "Địa chỉ hành chính mới" | P1 | Functional | NEW |
 | SC-COMMON-027 | Popup convert | REQ-COMMON-009 | DOC-v1.0-01 | Popup đang mở | Click icon X | Tắt popup, không thay đổi địa chỉ ngoài | P3 | UI | NEW |
+| SC-COMMON-028 | Block Thông tin lắp đặt/khách hàng | REQ-COMMON-010 | DOC-v1.0-01 | Đã nhập Thông tin cá nhân + Địa chỉ lắp đặt; ở màn/bước Thanh toán | Quan sát Block Thông tin lắp đặt (INET) / Thông tin khách hàng (UF/AP/CAM) | Load đúng Họ tên, SĐT, Địa chỉ theo data đã nhập (UF: chỉ SĐT, no địa chỉ) | P2 | Functional | NEW |
+| SC-COMMON-029 | Block Thông tin thanh toán | REQ-COMMON-011 | DOC-v1.0-01 | Đã chọn gói/SPDV; ở màn/bước Thanh toán | Quan sát Block Thông tin thanh toán | Load đúng tên gói/chu kỳ/SL/số tiền tại SPDV đã chọn; (INET) số tiền động theo địa chỉ từ QLCS | P1 | Business Rule | NEW |
 
 #### Source Detail per Scenario
 
@@ -50,7 +53,7 @@
 
 ##### SC-COMMON-010..017 — Cascade địa chỉ (Tỉnh → Phường/Xã → Tên đường) + API chính sách
 **Source Quote:** see `MEMORY.md §4.1 REQ-COMMON-003 / -004 / -005`.
-**Analyst Note:** Cascade 3 cấp + search contain. SC-013/014/015 là 3 nhánh API chính sách giá (không đổi / đổi / không có). SC-015 expected message Blocked bởi C-COMMON-001; hành vi về homepage vẫn test được.
+**Analyst Note:** Cascade 3 cấp + search contain. SC-013/014/015 là 3 nhánh API chính sách giá (không đổi / đổi / không có). SC-015 expected message ✅ đã chốt (C-COMMON-001 RESOLVED 2026-07-06 — dialog "Chưa hỗ trợ chính sách!"); hành vi về homepage + chặn checkout đều test được.
 
 ##### SC-COMMON-018..020 — Số nhà + Ghi chú
 **Source Quote:** see `MEMORY.md §4.1 REQ-COMMON-006 / -007`.
@@ -63,6 +66,21 @@
 ##### SC-COMMON-024..027 — Popup convert địa chỉ hành chính cũ
 **Source Quote:** see `MEMORY.md §4.1 REQ-COMMON-009`.
 **Analyst Note:** Enable/disable btn Xác nhận theo kết quả convert; data test convert 3→2 cấp ("Tây Ninh - Long An>..." → "Khu vực 3, Xã Hiệp Hòa, Tây Ninh").
+
+##### SC-COMMON-028 — Block Thông tin lắp đặt / khách hàng (mirror)
+**Source Quote:**
+> INET: "Block Thông tin lắp đặt — Gồm các trường: Họ tên, số điện thoại, địa chỉ — Load theo thông tin đã nhập tại block Block Thông tin cá nhân || Block Địa chỉ lắp đặt"
+> UF: "Block Thông tin khách hàng — Load data theo thông tin cá nhân, thông tin lắp đặt (nếu có)"
+> AP/CAM: "Block Thông tin khách hàng — Gồm: Họ tên, Số điện thoại, Địa chỉ => Load data đã nhập tại Thông tin cá nhân, Địa chỉ lắp đặt"
+**Source Location:** `DOC-v1.0-01 sheet "Đăng ký internet" · row 30/37 · sheet "Đăng ký UltraFast" · row 36 · sheet "Đăng ký AP" · row 33 · sheet "Đăng ký camera" · row 43`
+**Analyst Note:** Block mirror (read-only) load lại Họ tên/SĐT/Địa chỉ đã nhập. Áp dụng cả 4 module (INET gọi "Thông tin lắp đặt"; UF/AP/CAM gọi "Thông tin khách hàng" — cùng bản chất). UF không có địa chỉ lắp đặt → chỉ mirror SĐT. INET đã có TC riêng TC-INET-004 (override). Trước đây bị gộp vào REQ tổng hợp per-module → nay nâng lên REQ-COMMON-010.
+
+##### SC-COMMON-029 — Block Thông tin thanh toán
+**Source Quote:**
+> UF/AP/CAM: "Block Thông tin thanh toán — Load đúng thông tin tại Sản phẩm dịch vụ đã chọn"
+> INET: "Block Thông tin thanh toán — Load đúng thông tin tại Sản phẩm dịch vụ đã chọn + số tiền tương ứng (data động theo địa chỉ từ QLCS, mỗi địa chỉ có thể có giá khác nhau)"
+**Source Location:** `DOC-v1.0-01 sheet "Đăng ký UltraFast" · row 37 · sheet "Đăng ký internet" · row 31/38 · sheet "Đăng ký AP" · row 34 · sheet "Đăng ký camera" · row 44`
+**Analyst Note:** Block hiển thị thông tin SPDV đã chọn (tên gói/chu kỳ/số lượng/số tiền). Áp dụng cả 4 module. INET có biến thể số tiền động theo địa chỉ (QLCS) → override TC-INET-005. Trước đây chỉ được phủ gián tiếp qua SC "Cần thanh toán" (SC-*-…); nay có SC/TC block-content riêng, nâng lên REQ-COMMON-011.
 
 ### UF — Đăng ký UltraFast
 

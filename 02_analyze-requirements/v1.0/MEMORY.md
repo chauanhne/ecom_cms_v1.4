@@ -51,7 +51,7 @@
 | SC-COMMON-012 | Phường/Xã bỏ trống → lỗi | COMMON | DOC-v1.0-01 | P1 | Business Rule | NEW | ✅ | ✅ PASS | 2026-06-20 |
 | SC-COMMON-013 | Phường/Xã → API chính sách giá không đổi | COMMON | DOC-v1.0-01 | P1 | Integration | NEW | ✅ | ✅ PASS | 2026-06-20 |
 | SC-COMMON-014 | Phường/Xã → API chính sách giá thay đổi | COMMON | DOC-v1.0-01 | P1 | Integration | NEW | ✅ | ⏳ | — |
-| SC-COMMON-015 | Địa chỉ không có chính sách → về homepage | COMMON | DOC-v1.0-01 | P1 | Business Rule | NEW | 🚫 Blocked | ✅ PASS | 2026-06-20 |
+| SC-COMMON-015 | Địa chỉ không có chính sách → về homepage | COMMON | DOC-v1.0-01 | P1 | Business Rule | NEW | ✅ | ✅ PASS | 2026-06-20 |
 | SC-COMMON-016 | Tên đường bỏ trống → lỗi | COMMON | DOC-v1.0-01 | P1 | Business Rule | NEW | ✅ | ✅ PASS | 2026-06-20 |
 | SC-COMMON-017 | Tên đường search theo Phường/Xã | COMMON | DOC-v1.0-01 | P2 | Functional | NEW | ✅ | ✅ PASS | 2026-06-20 |
 | SC-COMMON-018 | Số nhà bỏ trống → lỗi | COMMON | DOC-v1.0-01 | P1 | Business Rule | NEW | ✅ | ✅ PASS | 2026-06-20 |
@@ -64,6 +64,8 @@
 | SC-COMMON-025 | Popup convert thất bại → disable Xác nhận | COMMON | DOC-v1.0-01 | P2 | Business Rule | NEW | ✅ | ⚠️ Partial | 2026-06-20 |
 | SC-COMMON-026 | Popup Xác nhận → load dropdown ngoài | COMMON | DOC-v1.0-01 | P1 | Functional | NEW | ✅ | ✅ PASS | 2026-06-20 |
 | SC-COMMON-027 | Popup icon X tắt | COMMON | DOC-v1.0-01 | P3 | UI | NEW | ✅ | ✅ PASS | 2026-06-20 |
+| SC-COMMON-028 | Block TT lắp đặt/khách hàng mirror | COMMON | DOC-v1.0-01 | P2 | Functional | NEW | ✅ | ⏳ | — |
+| SC-COMMON-029 | Block TT thanh toán load SPDV + số tiền | COMMON | DOC-v1.0-01 | P1 | Business Rule | NEW | ✅ | ⏳ | — |
 | SC-UF-001 | Chọn chu kỳ + Mua ngay → checkout đúng | UF | DOC-v1.0-01 | P1 | Functional | NEW | ✅ | ✅ PASS | 2026-06-20 |
 | SC-UF-002 | Block SPDV load đúng | UF | DOC-v1.0-01 | P1 | Functional | NEW | ✅ | ✅ PASS | 2026-06-20 |
 | SC-UF-003 | PTTT chỉ Online (no COD) theo QLCS | UF | DOC-v1.0-01 | P1 | Business Rule | NEW | ✅ | ✅ PASS | 2026-06-20 |
@@ -159,7 +161,7 @@
 
 **Source Location:** `DOC-v1.0-01 sheet "Rule common" · row 5 (STT 4.0 Phường/Xã)`
 
-**Analyst Note:** Chọn Phường/Xã → gọi API chính sách giá theo (Tỉnh, Phường/Xã). 3 nhánh: giá không đổi (giữ Tạm tính) / giá đổi (cập nhật Tạm tính) / không có chính sách → thông báo (nội dung "bổ sung sau" → C-COMMON-001 BLOCKER) + đẩy KHTN (cơ chế chưa rõ → C-COMMON-004) + về homepage chặn checkout.
+**Analyst Note:** Chọn Phường/Xã → gọi API chính sách giá theo (Tỉnh, Phường/Xã). 3 nhánh: giá không đổi (giữ Tạm tính) / giá đổi (cập nhật Tạm tính) / không có chính sách → thông báo (nội dung ✅ đã chốt 2026-07-06 — xem C-COMMON-001 RESOLVED, dialog "Chưa hỗ trợ chính sách!") + đẩy KHTN (cơ chế backend chưa rõ → C-COMMON-004, non-blocking) + về homepage chặn checkout.
 
 #### REQ-COMMON-005 — Dropdown Tên đường
 
@@ -230,6 +232,29 @@
 **Source Location:** `DOC-v1.0-01 sheet "Rule common" · row 14 (popup Địa chỉ hành chính cũ)`
 
 **Analyst Note:** Popup nhập địa chỉ cũ 4 cấp (Tỉnh > Quận/Huyện > Phường/Xã > Tên đường) → convert sang địa chỉ hành chính mới (2 cấp). btn Xác nhận default disable, enable khi convert thành công; click → đổ ngược dropdown địa chỉ bên ngoài. icon X đóng popup. Ref data test: 3 cấp "Tây Ninh - Long An> Huyện Đức Hòa>Trị Trấn Hiệp hòa > Khu Vực 3" → convert "Khu vực 3, Xã Hiệp Hòa, Tây Ninh".
+
+#### REQ-COMMON-010 — Block Thông tin lắp đặt / khách hàng (mirror data)
+> Thêm 2026-07-03. Nâng lên COMMON từ các REQ tổng hợp per-module (REQ-UF-002 / REQ-INET-003 / REQ-AP-002 / REQ-CAM-002) để có SC/TC block-content dùng chung.
+
+**Source Quote:**
+> INET: "Block Thông tin lắp đặt — Gồm các trường: Họ tên, số điện thoại, địa chỉ — Load theo thông tin đã nhập tại block Block Thông tin cá nhân || Block Địa chỉ lắp đặt"
+> UF: "Block Thông tin khách hàng — Load data theo thông tin cá nhân, thông tin lắp đặt (nếu có)"
+> AP/CAM: "Block Thông tin khách hàng — Gồm: Họ tên, Số điện thoại, Địa chỉ => Load data đã nhập tại Thông tin cá nhân, Địa chỉ lắp đặt"
+
+**Source Location:** `DOC-v1.0-01 sheet "Đăng ký internet" · row 30/37 · sheet "Đăng ký UltraFast" · row 36 · sheet "Đăng ký AP" · row 33 · sheet "Đăng ký camera" · row 43`
+
+**Analyst Note:** Block mirror read-only, load lại Họ tên/SĐT/Địa chỉ đã nhập ở bước trước. Áp dụng cả 4 module (INET dùng nhãn "Thông tin lắp đặt", UF/AP/CAM dùng "Thông tin khách hàng" — cùng bản chất). UF không có địa chỉ lắp đặt → chỉ mirror SĐT. INET đã có TC riêng TC-INET-004 (override); AP/CAM/UF phủ bằng SC-COMMON-028. → SC-COMMON-028 (P2).
+
+#### REQ-COMMON-011 — Block Thông tin thanh toán (load SPDV đã chọn)
+> Thêm 2026-07-03. Nâng lên COMMON: trước đây block chỉ được phủ gián tiếp qua SC "Cần thanh toán"; nay có SC/TC block-content riêng.
+
+**Source Quote:**
+> UF/AP/CAM: "Block Thông tin thanh toán — Load đúng thông tin tại Sản phẩm dịch vụ đã chọn"
+> INET: "Block Thông tin thanh toán — Load đúng thông tin tại Sản phẩm dịch vụ đã chọn + số tiền tương ứng (data động theo địa chỉ từ QLCS, mỗi địa chỉ có thể có giá khác nhau)"
+
+**Source Location:** `DOC-v1.0-01 sheet "Đăng ký UltraFast" · row 37 · sheet "Đăng ký internet" · row 31/38 · sheet "Đăng ký AP" · row 34 · sheet "Đăng ký camera" · row 44`
+
+**Analyst Note:** Block hiển thị thông tin SPDV đã chọn (tên gói / chu kỳ / số lượng / số tiền). Áp dụng cả 4 module. Biến thể INET: số tiền động theo địa chỉ (liên kết API chính sách QLCS, ref REQ-COMMON-004) → override TC-INET-005. → SC-COMMON-029 (P1). Phân biệt với "Cần thanh toán" (tổng tiền cuối, đã trừ voucher) — block này chỉ verify nội dung SPDV/số tiền gói.
 
 #### REQ-UF-001 — UltraFast: chọn chu kỳ + Mua ngay → checkout
 
@@ -505,7 +530,7 @@
 ## 6. Clarifications & Blockers
 | # | Req ID | DOC Source | Vấn đề | Answer | Status | Ngày resolve | Ảnh hưởng |
 |---|--------|-----------|--------|--------|--------|-------------|-----------|
-| C-COMMON-001 | REQ-COMMON-004 | DOC-v1.0-01 sheet "Rule common" row 5 | Nội dung thông báo "địa chỉ không có chính sách" = "(bổ sung sau)" — chưa có text | — | OPEN (BLOCKER) | — | SC-COMMON-015 expected result chưa chốt → TC sẽ Blocked |
+| C-COMMON-001 | REQ-COMMON-004 | DOC-v1.0-01 sheet "Rule common" row 5 | Nội dung thông báo "địa chỉ không có chính sách" = "(bổ sung sau)" — chưa có text | ✅ Dialog title **"Chưa hỗ trợ chính sách!"** + body **"Địa chỉ của Quý khách hiện chưa hỗ trợ chính sách cho sản phẩm đang chọn. Nhân viên FPT sẽ liên hệ để tư vấn. Mọi thắc mắc, vui lòng liên hệ 1900 6600 để được giải đáp. Xin cảm ơn!"** → Đóng về homepage, chặn checkout (user confirmed 2026-07-06; MCP-captured VR-001 2026-06-20) | ✅ RESOLVED | 2026-07-06 | SC-COMMON-015 unblocked → expected message đã chốt; TC-COMMON-015 cần cập nhật expected (bỏ Blocked) |
 | C-COMMON-002 | REQ-COMMON-001 | DOC-v1.0-01 sheet "Rule common" row 2 | "chỉ cho phép chữ không cho phép số, ký tự" — có cho phép dấu cách + tiếng Việt có dấu? | — | OPEN | — | SC-COMMON-003/004 (định nghĩa hợp lệ/sai) |
 | C-COMMON-003 | REQ-COMMON-002 | DOC-v1.0-01 sheet "Rule common" row 3 | "đúng 10 số, bắt đầu =0" — có validate đầu số nhà mạng VN (03/05/07/08/09)? | — | OPEN | — | SC-COMMON-008/009 (biên SĐT) |
 | C-COMMON-004 | REQ-COMMON-004 | DOC-v1.0-01 sheet "Rule common" row 5 | "đẩy KHTN" — định nghĩa KHTN (khách hàng tiềm năng?) + cơ chế verify khi không có chính sách | — | OPEN | — | SC-COMMON-015 (verify hậu quả) |
@@ -515,14 +540,19 @@
 
 ### 6.1. Clarification Source Detail (per `references/quoting-guide.md` EC6)
 
-#### C-COMMON-001 — Thông báo "không có chính sách" chưa có nội dung (BLOCKER)
+#### C-COMMON-001 — Thông báo "không có chính sách" ✅ RESOLVED 2026-07-06
 
 **Source Quote (ambiguous):**
 > "nếu địa chỉ không có chính sách hiển thị thông báo (bổ sung sau)-> đồng thời đẩy KHTN -> Tắt thông báo quay về homepage (không cho qua bước thanh toán)"
 
 **Source Location:** `DOC-v1.0-01 sheet "Rule common" · row 5 (STT 4.0 Phường/Xã)`
 
-**Analyst Note:** Nội dung popup thông báo ghi "(bổ sung sau)" → chưa chốt text. SC-COMMON-015 verify được hành vi (về homepage, chặn checkout) nhưng KHÔNG verify được nội dung message → TC phần message sẽ Blocked tới khi BA cung cấp. BLOCKER cho generate-tc phần expected message.
+**✅ Answer (user confirmed 2026-07-06 — nội dung chính xác trên STG, khớp MCP-capture VR-001 2026-06-20):**
+> **Dialog title:** "Chưa hỗ trợ chính sách!"
+> **Body:** "Địa chỉ của Quý khách hiện chưa hỗ trợ chính sách cho sản phẩm đang chọn. Nhân viên FPT sẽ liên hệ để tư vấn. Mọi thắc mắc, vui lòng liên hệ 1900 6600 để được giải đáp. Xin cảm ơn!"
+> Đóng dialog → về homepage, không cho qua bước thanh toán.
+
+**Analyst Note:** Nội dung message đã chốt → SC-COMMON-015 **hết Blocked**, expected message dùng verbatim text trên. Blocker cho generate-tc đã gỡ → **TC-COMMON-015 cần cập nhật expected result** (bỏ trạng thái Blocked, điền message) qua `/generate-tc --version v1.0` sync hoặc sửa TC-MASTER trực tiếp. Cơ chế backend "đẩy KHTN" vẫn thuộc C-COMMON-004 (non-blocking — message customer-facing "Nhân viên FPT sẽ liên hệ để tư vấn" xác nhận hệ quả hiển thị). Message này tái dùng cho SC-CO-017 (no-policy chung cư, v1.3).
 
 #### C-COMMON-002 — Định nghĩa "chữ" hợp lệ cho Họ tên
 
