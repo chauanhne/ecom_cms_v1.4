@@ -335,6 +335,21 @@
 
 **Scenarios liên quan:** SC-LDP-059
 
+##### Block: Toggle ẩn/hiện từng Section (NEW 2026-07-31, gap chủ động qua video demo)
+
+| # | Field/Cột/Action | Rule ngắn |
+|---|-------------------|-----------|
+| 1 | Toggle "Hiển thị" trên từng dòng section (danh sách "Cấu trúc LDP") | Tắt → section không xuất hiện trên trang xuất bản nhưng KHÔNG bị xóa khỏi cấu trúc, giữ nguyên cấu hình để bật lại sau |
+
+**Source Quote:** không có trong PRD.
+> (gap) — quan sát trực tiếp qua video `DOC-v1.4-15`: mỗi dòng section trong "Cấu trúc LDP" (cả luồng "Trang tùy chỉnh" lẫn luồng sửa theo template có sẵn) đều có 1 toggle "Hiển thị" độc lập ngay cạnh nút Sửa/Xóa.
+
+**Source Location:** `DOC-v1.4-15, video thao tác demo`
+
+**Analyst Note:** Khác Toggle trạng thái CẢ TRANG (Block "Trạng thái & Toggle hoạt động", REQ-LDP-012) và Toggle riêng Countdown Case 1/2 (REQ-LDP-025) — đây là toggle hiển thị cấp TỪNG SECTION, áp dụng chung cho mọi loại section. Xem `C-CMS-028` (OPEN non-blocking) về 2 điểm chưa rõ cơ chế apply.
+
+**Scenarios liên quan:** SC-LDP-239
+
 #### Screen: Hiển thị LDP trên kênh — Template Camera AI (Channel Render, NEW 2026-07-23 (3), mở rộng (5) → sheet TC riêng `LDP_Camera`)
 
 > Khác các Screen phía trên (đều thuộc màn ADMIN CMS "Tạo/Sửa LDP") — Screen này kiểm tra **output thật trên kênh khách hàng** sau khi LDP đã publish, đối chiếu với dữ liệu đã cấu hình trên CMS. Nguồn: `DOC-v1.4-06` (3 ảnh UI thật LDP Camera AI trên kênh, web+mobile). **Quyết định 2026-07-23 (5):** toàn bộ Screen này generate ra **1 sheet Excel riêng `LDP_Camera`** (không gộp chung sheet `LDP`) khi chạy `/generate-tc`; **mọi SC tách riêng Web/Mobile** (không gộp chung 1 Then cho cả 2 viewport).
@@ -650,9 +665,9 @@
 | SC-LDP-066 | Xóa LDP trạng thái "Hết hạn" | Danh sách LDP | Xóa LDP | REQ-LDP-029 | DOC-v1.4-03 | Có 1 LDP trạng thái "Hết hạn" | Bấm icon Xóa, bấm Xác nhận | LDP bị xóa vĩnh viễn, biến mất khỏi danh sách | P2 | Business Rule | NEW |
 | SC-LDP-067 | Xóa LDP trạng thái "Nháp" | Danh sách LDP | Xóa LDP | REQ-LDP-029 | DOC-v1.4-03 | Có 1 LDP trạng thái "Nháp" | Bấm icon Xóa, bấm Xác nhận | LDP bị xóa vĩnh viễn, biến mất khỏi danh sách | P2 | Business Rule | NEW |
 | SC-LDP-068 | Xóa LDP trạng thái "Tạm ẩn" | Danh sách LDP | Xóa LDP | REQ-LDP-029 | DOC-v1.4-03 | Có 1 LDP trạng thái "Tạm ẩn" | Bấm icon Xóa, bấm Xác nhận | LDP bị xóa vĩnh viễn, biến mất khỏi danh sách | P2 | Business Rule | NEW |
-| SC-LDP-069 | Maxlength "Tên chiến dịch" (không giới hạn công bố) — không crash | Tạo/Sửa LDP | Thông tin cơ bản & URL Route | REQ-LDP-030 | (gap, không PRD) | Đang ở form cấu hình LDP, trường "Tên chiến dịch" | Nhập chuỗi ~10.000+ ký tự, nhấn Lưu | Hệ thống xử lý hợp lý: validate + báo lỗi rõ ràng (nếu có giới hạn thật), HOẶC lưu thành công không lỗi — TUYỆT ĐỐI KHÔNG crash/lỗi 500/mất dữ liệu khác trên trang | P2 | Validation | NEW |
-| SC-LDP-070 | Maxlength "Mục tiêu trang" (không giới hạn công bố) — không crash | Tạo/Sửa LDP | Thông tin cơ bản & URL Route | REQ-LDP-030 | (gap, không PRD) | Đang ở form cấu hình LDP, trường "Mục tiêu trang" | Nhập chuỗi ~10.000+ ký tự, nhấn Lưu | Hệ thống xử lý hợp lý: validate + báo lỗi rõ ràng, HOẶC lưu thành công không lỗi — TUYỆT ĐỐI KHÔNG crash/lỗi 500 | P2 | Validation | NEW |
-| SC-LDP-071 | Maxlength "URL Slug (level 3)" (không giới hạn công bố) — không crash | Tạo/Sửa LDP | Thông tin cơ bản & URL Route | REQ-LDP-030 | (gap, không PRD) | Đang ở form cấu hình LDP, trường "URL Slug (level 3)" | Nhập chuỗi ~10.000+ ký tự, nhấn Lưu | Hệ thống xử lý hợp lý: validate + báo lỗi rõ ràng, HOẶC lưu thành công không lỗi — TUYỆT ĐỐI KHÔNG crash, kể cả khi kết hợp với BR01 chuẩn hóa URL | P2 | Validation | NEW |
+| SC-LDP-069 | Maxlength "Tên chiến dịch" = 255 ký tự | Tạo/Sửa LDP | Thông tin cơ bản & URL Route | REQ-LDP-030 | (gap, không PRD — BA chốt rule default 2026-07-31) | Đang ở form cấu hình LDP, trường "Tên chiến dịch" | Nhập đúng 255 ký tự → Lưu; nhập 256 ký tự → Lưu | 255 ký tự: lưu thành công. 256 ký tự: hệ thống CHẶN nhập/hiển thị lỗi rõ ràng (không cho vượt quá 255 ký tự) — KHÔNG crash/lỗi 500/mất dữ liệu khác trên trang | P2 | Validation | NEW |
+| SC-LDP-070 | Maxlength "Mục tiêu trang" = 255 ký tự | Tạo/Sửa LDP | Thông tin cơ bản & URL Route | REQ-LDP-030 | (gap, không PRD — BA chốt rule default 2026-07-31) | Đang ở form cấu hình LDP, trường "Mục tiêu trang" | Nhập đúng 255 ký tự → Lưu; nhập 256 ký tự → Lưu | 255 ký tự: lưu thành công. 256 ký tự: hệ thống CHẶN nhập/hiển thị lỗi rõ ràng (không cho vượt quá 255 ký tự) — KHÔNG crash/lỗi 500 | P2 | Validation | NEW |
+| SC-LDP-071 | Maxlength "URL Slug (level 3)" = 255 ký tự | Tạo/Sửa LDP | Thông tin cơ bản & URL Route | REQ-LDP-030 | (gap, không PRD — BA chốt rule default 2026-07-31) | Đang ở form cấu hình LDP, trường "URL Slug (level 3)" | Nhập đúng 255 ký tự → Lưu; nhập 256 ký tự → Lưu | 255 ký tự: lưu thành công. 256 ký tự: hệ thống CHẶN nhập/hiển thị lỗi rõ ràng (không cho vượt quá 255 ký tự) — KHÔNG crash, kể cả khi kết hợp với BR01 chuẩn hóa URL | P2 | Validation | NEW |
 | SC-LDP-072 | XSS/Script injection — field "Tên chiến dịch" | Tạo/Sửa LDP | Thông tin cơ bản & URL Route | REQ-LDP-031 | (gap, không PRD) | Đang ở form cấu hình LDP, trường "Tên chiến dịch" | Nhập payload `<script>alert(1)</script>`, nhấn Lưu, mở lại LDP quan sát | Lưu thành công (không crash, không alert popup); giá trị hiển thị lại đúng dạng text đã escape (`&lt;script&gt;...`) ở cả form lẫn bảng danh sách | P1 | Security | NEW |
 | SC-LDP-073 | XSS/Script injection — field "Mục tiêu trang" | Tạo/Sửa LDP | Thông tin cơ bản & URL Route | REQ-LDP-031 | (gap, không PRD) | Đang ở form cấu hình LDP, trường "Mục tiêu trang" | Nhập payload `<img src=x onerror=alert(1)>` và `"><script>alert(2)</script>`, nhấn Lưu, mở lại quan sát | Lưu thành công (không crash, không alert popup); cả 2 payload đều bị escape đúng khi hiển thị lại ở form lẫn bảng danh sách, không script nào thực thi | P1 | Security | NEW |
 | SC-LDP-074 | XSS/Script injection — Rich Text Editor field render ra site khách hàng thật | Tạo/Sửa LDP | — | REQ-LDP-031 | (gap, không PRD) | Đang ở 1 field Rich Text Editor (VD tiêu đề section, nội dung component), đã publish LDP | Nhập cùng payload XSS như SC-LDP-072/073 (kèm định dạng RTE hợp lệ như bold/color), publish, truy cập LDP ngoài website | Định dạng RTE hợp lệ (bold/color/size) vẫn áp dụng đúng; thẻ/script nguy hiểm (`<script>`, `onerror`, `onload`...) bị loại bỏ/escape — khi xem trang LDP thật ngoài website, KHÔNG có script nào thực thi (không alert, không network call lạ, view-source không thấy `<script>` chưa escape) | P1 | Security | NEW |
@@ -820,6 +835,7 @@
 | SC-LDP-236 | PlayBox block CTA (Mobile): click điều hướng đúng URL đã cấu hình CMS | Hiển thị LDP trên kênh — Template Internet (Channel Render) | CTA chính — Internet | REQ-LDP-045 | DOC-v1.4-08 | CMS đã cấu hình nút CTA tại khối "Giải trí không giới hạn FPT Play Box" (nút "Đăng ký ngay"/"Nhận tư vấn") với Text + URL/đích cụ thể, LDP đã publish | Trên trình duyệt Mobile, click nút CTA tại khối "Giải trí không giới hạn FPT Play Box" (nút "Đăng ký ngay"/"Nhận tư vấn") | Trình duyệt điều hướng đúng tới đích đã cấu hình trên CMS, không sai/không lỗi 404/không mở nhầm trang khác | P1 | Functional | NEW |
 | SC-LDP-237 | Banner cuối trang (sticky-cam) CTA (Web): click điều hướng đúng URL đã cấu hình CMS | Hiển thị LDP trên kênh — Template Internet (Channel Render) | CTA chính — Internet | REQ-LDP-045 | DOC-v1.4-08 | CMS đã cấu hình nút CTA tại banner cuối trang với Text + URL/đích cụ thể, LDP đã publish | Trên trình duyệt Web (desktop), click nút CTA tại banner cuối trang | Trình duyệt điều hướng đúng tới đích đã cấu hình trên CMS, không sai/không lỗi 404/không mở nhầm trang khác | P1 | Functional | NEW |
 | SC-LDP-238 | Banner cuối trang (sticky-cam) CTA (Mobile): click điều hướng đúng URL đã cấu hình CMS | Hiển thị LDP trên kênh — Template Internet (Channel Render) | CTA chính — Internet | REQ-LDP-045 | DOC-v1.4-08 | CMS đã cấu hình nút CTA tại banner cuối trang với Text + URL/đích cụ thể, LDP đã publish | Trên trình duyệt Mobile, click nút CTA tại banner cuối trang | Trình duyệt điều hướng đúng tới đích đã cấu hình trên CMS, không sai/không lỗi 404/không mở nhầm trang khác | P1 | Functional | NEW |
+| SC-LDP-239 | Toggle ẩn/hiện 1 section riêng lẻ — không xóa cấu hình | Tạo/Sửa LDP | Toggle ẩn/hiện từng Section | REQ-LDP-046 | DOC-v1.4-15 | Đang ở màn cấu hình LDP (Cấu trúc LDP), có ≥2 section trong danh sách, LDP đã publish | Tắt Toggle "Hiển thị" của 1 section bất kỳ, lưu/hoàn thành, kiểm tra trang đã xuất bản; sau đó bật lại Toggle, lưu lại | Sau khi tắt: section đó KHÔNG hiển thị trên trang xuất bản (kênh khách hàng), nhưng vẫn còn nguyên trong danh sách "Cấu trúc LDP" trên CMS (không bị xóa, cấu hình/nội dung giữ nguyên); các section khác không đổi vị trí/nội dung. Sau khi bật lại: section hiển thị trở lại đúng vị trí cũ + đúng nội dung đã cấu hình trước đó (không bị reset) | P2 | Functional | NEW |
 
 #### Source Detail per Scenario (verbatim quotes — `references/quoting-guide.md`)
 
@@ -1024,12 +1040,12 @@
 **Source Location:** `DOC-v1.4-03 danh sach LDP.png + user confirm chat 2026-07-20 (3)`
 **Analyst Note:** REQ-LDP-029 — gap hoàn toàn không có trong PRD text (PRD chỉ nói "Hệ thống hiển thị list danh sách LDP", không spec cột/filter/search/phân trang/xóa). 9 SC bám sát từng phần tử UI quan sát được: completeness cột (060), filter Template (061), filter Trạng thái + default (062, khớp BR11 "mặc định bộ lọc là Tất cả trạng thái"), search (063), phân trang (064), xóa. **2026-07-21:** SC xóa tách thành 4 (065 dialog Hủy/Xác nhận + xóa trạng thái "Đang chạy" — case rủi ro cao nhất theo RISK-CMS-13; 066/067/068 xóa các trạng thái Hết hạn/Nháp/Tạm ẩn còn lại — mỗi trạng thái là 1 record độc lập, pass/fail không phụ thuộc nhau) — trước đây gộp chung 1 SC-LDP-059 test cả dialog lẫn 4 trạng thái, vi phạm 1-SC-1-objective.
 
-##### SC-LDP-069 / SC-LDP-070 / SC-LDP-071 — Maxlength field text tự do (không giới hạn công bố)
+##### SC-LDP-069 / SC-LDP-070 / SC-LDP-071 — Maxlength field text tự do = 255 ký tự
 **Source Quote:** không có trong PRD.
 > (gap) — Meta Title/Description [REQ-LDP-017] có giới hạn công bố rõ (60/150-160), nhưng Tên chiến dịch/Mục tiêu trang/URL Slug level 3 thì KHÔNG — bảng field §III.1.c chỉ ghi Format "Text", không có con số giới hạn.
 
-**Source Location:** `Gap chủ động (REQ-LDP-030), user yêu cầu bổ sung 2026-07-20 (4)`
-**Analyst Note:** Test theo hướng robustness (không crash), không hard-code số ký tự cụ thể vì chưa có BA xác nhận — C-CMS-014 non-blocking. **2026-07-21:** tách thành 3 SC theo 3 field độc lập (069 Tên chiến dịch/070 Mục tiêu trang/071 URL Slug level 3) — mỗi field có implementation validate/lưu trữ riêng, field A không crash không đảm bảo field B cũng vậy (VD field B có thể tương tác thêm với BR01 chuẩn hóa URL). Trước đây gộp chung 1 SC-LDP-061, vi phạm 1-SC-1-objective — đây chính là case ví dụ user chỉ ra ban đầu khi phát hiện lỗi này.
+**Source Location:** `Gap chủ động (REQ-LDP-030), user yêu cầu bổ sung 2026-07-20 (4)` + `BA chốt rule maxlength default qua chat 2026-07-31`
+**Analyst Note:** **✅ 2026-07-31, C-CMS-014 RESOLVED:** BA chốt rule toàn cục — UI/URD không mô tả maxlength → textbox thường = 255 ký tự (RTE = 1000, không áp dụng ở đây vì cả 3 field đều là textbox thường). Đổi từ hướng robustness (10.000+ ký tự, không hard-code số) sang **BVA boundary test đúng 255/256 ký tự**, assert cứng hành vi chặn. **2026-07-21:** tách thành 3 SC theo 3 field độc lập (069 Tên chiến dịch/070 Mục tiêu trang/071 URL Slug level 3) — mỗi field có implementation validate/lưu trữ riêng, field A đúng không đảm bảo field B cũng vậy (VD field B có thể tương tác thêm với BR01 chuẩn hóa URL). Trước đây gộp chung 1 SC-LDP-061, vi phạm 1-SC-1-objective — đây chính là case ví dụ user chỉ ra ban đầu khi phát hiện lỗi này.
 
 ##### SC-LDP-072 / SC-LDP-073 / SC-LDP-074 — XSS/Script Injection (field thường + Rich Text Editor)
 **Source Quote:** không có trong PRD.
@@ -1126,6 +1142,13 @@
 
 **Source Location:** `DOC-v1.4-08 (nhận diện vị trí CTA qua ảnh) + nguyên tắc field "CTA chính" user confirm chat 2026-07-23 (6)`
 **Analyst Note:** 5 vị trí CTA (Hero/Countdown/Pricing card/PlayBox/Sticky) × 2 viewport = 10 SC. Cùng lưu ý như Campaign — dùng chung `C-CMS-024` OPEN, chưa có xác nhận field cụ thể.
+
+##### SC-LDP-239 — Toggle ẩn/hiện từng section riêng lẻ (NEW 2026-07-31, gap chủ động qua video demo)
+**Source Quote:** không có trong PRD.
+> (gap) — quan sát trực tiếp qua video `DOC-v1.4-15` (mốc ~00:16-00:24 luồng "Trang tùy chỉnh" + ~00:59-01:16 luồng sửa theo template "LDP Camera AI"): mỗi dòng section trong "Cấu trúc LDP" có 1 toggle "Hiển thị" độc lập.
+
+**Source Location:** `DOC-v1.4-15, video thao tác demo`
+**Analyst Note:** Cùng lớp phát hiện "gap chủ động qua bằng chứng UI thật" như REQ-LDP-030/037 (không PRD nhưng có rủi ro/giá trị thật rõ ràng). 2 điểm chưa rõ cơ chế (apply ngay vs cần lưu; ảnh hưởng preview vs live) → `C-CMS-028` OPEN non-blocking, SC viết đủ tổng quát để không phụ thuộc câu trả lời.
 
 ## Scenarios — CARRIED (reference only)
 

@@ -55,15 +55,16 @@
 | REQ-LDP-043 | — | DOC-v1.4-08 (gap chủ động, mirror REQ-LDP-034) | SC-LDP-203..218 (16 SC, 8 section × Web/Mobile) | — |
 | REQ-LDP-044 | — | DOC-v1.4-08 (gap chủ động, mirror REQ-LDP-035) | SC-LDP-219..228 (10 SC, 5 control × Web/Mobile) | — |
 | REQ-LDP-045 | — | DOC-v1.4-08 + nguyên tắc CTA user confirm chat (mirror REQ-LDP-036) | SC-LDP-229..238 (10 SC, 5 vị trí CTA × Web/Mobile) | C-CMS-024 |
+| REQ-LDP-046 | — | Gap chủ động qua video demo (DOC-v1.4-15) | SC-LDP-239 | C-CMS-028 |
 
 
 > **Cột Maps (Ref DOC):** `req_notation: none`. DOC-v1.4-01 dùng nhãn "BR-xx" trong khối Business Rules NHƯNG reset theo từng chức năng (§III.1/2/3/4 mỗi mục có BR01 riêng) → KHÔNG phải ID toàn cục, không dùng làm khóa duy nhất. Định vị dùng `§section · BRxx` hoặc `§section · STT<n>`. Xem `Project_rule.md §9` addendum 2026-07-20.
 
 
 ## 2. Coverage Summary
-- **Scenario có REQ + DOC source:** 238/238 (100%).
-- **REQ có ≥1 scenario:** 45/45 (100%).
-- Lịch sử tiến hóa đầy đủ 15 mốc cập nhật (2026-07-20 → 2026-07-23 (8)): xem `../MEMORY.md` header + `../requirement_traceability.md` cũ (trước khi tách) đã lưu ở git history, hoặc tham chiếu tóm tắt trong `../MEMORY.md` §3 Module Summary.
+- **Scenario có REQ + DOC source:** 239/239 (100%).
+- **REQ có ≥1 scenario:** 46/46 (100%).
+- Lịch sử tiến hóa đầy đủ 15 mốc cập nhật (2026-07-20 → 2026-07-23 (8)) + cập nhật 2026-07-31 (video demo DOC-v1.4-15, +REQ-LDP-046/SC-LDP-239, resolve C-CMS-014): xem `../MEMORY.md` header + `../requirement_traceability.md` cũ (trước khi tách) đã lưu ở git history, hoặc tham chiếu tóm tắt trong `../MEMORY.md` §3 Module Summary.
 
 ## 3. Clarifications — Source Quote (ambiguous text)
 

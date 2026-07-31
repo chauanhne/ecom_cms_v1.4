@@ -110,10 +110,10 @@
 | FAQ accordion | Cấu hình ≥2 câu hỏi với answer khác biệt rõ rệt | Mở/đóng từng câu → verify đúng answer hiển thị, không lẫn câu khác; đóng đúng thu gọn | như trên, liên quan REQ-LDP-026/C-CMS-019 (RESOLVED — vẫn cần SC test động) |
 | USP carousel/scroll | Cấu hình 4 USP card với nội dung khác biệt | Cuộn/vuốt qua từng card → verify đúng dữ liệu tương ứng, không lệch/trộn | như trên |
 
-### Maxlength + XSS/Script Injection — field text tự do (gap chủ động, NEW 2026-07-20 (4), C-CMS-014)
+### Maxlength + XSS/Script Injection — field text tự do (gap chủ động, NEW 2026-07-20 (4), C-CMS-014 ✅ RESOLVED 2026-07-31)
 | Field | Valid | Invalid | Boundary | Nguồn |
 |-------|-------|---------|----------|-------|
-| Tên chiến dịch / Mục tiêu trang / URL Slug level 3 (LDP) | text bình thường | payload XSS (xem cột Boundary) | Chuỗi cực dài (~10.000+ ký tự) → verify KHÔNG crash/500, xử lý hợp lý | Gap chủ động — REQ-LDP-030/031 |
+| Tên chiến dịch / Mục tiêu trang / URL Slug level 3 (LDP) | text bình thường, ≤255 ký tự | payload XSS (xem cột Boundary); >255 ký tự (→ chặn nhập/báo lỗi rõ ràng) | **255 ký tự (hợp lệ, lưu thành công)** / **256 ký tự (chặn, không lưu)** | Gap chủ động — REQ-LDP-030/031; rule maxlength default = BA chốt qua chat 2026-07-31 (textbox thường không mô tả riêng = 255 ký tự) |
 | Rich Text Editor field (LDP — tiêu đề/nội dung section) | text + định dạng hợp lệ (bold/color/size) | payload XSS chèn kèm định dạng | Chuỗi cực dài (BR04 không giới hạn số lượng, nhưng cần verify không crash ở ngưỡng rất lớn VD 50.000 ký tự) | Gap chủ động — REQ-LDP-031, tiền lệ BUG-001 |
 | Họ và tên (USER) | text bình thường | payload XSS | Chuỗi cực dài (~10.000+ ký tự) → verify KHÔNG crash/500 | Gap chủ động — REQ-USER-012 |
 | **Payload XSS chuẩn dùng chung** | — | `<script>alert(1)</script>` · `<img src=x onerror=alert(1)>` · `"><script>alert(2)</script>` · `javascript:alert(3)` (nếu field có link) | — | Payload test bảo mật tiêu chuẩn — không phải giá trị hợp lệ nghiệp vụ |

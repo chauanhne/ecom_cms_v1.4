@@ -59,7 +59,7 @@
 
 **Source Location #2:** `DOC-v1.4-01 §III.4.c "Ma trận phân quyền mặc định tham chiếu", page 16-17`
 
-**Scenarios liên quan:** SC-RBAC-001, SC-RBAC-002, SC-RBAC-008, SC-RBAC-009, SC-RBAC-010, SC-RBAC-011
+**Scenarios liên quan:** SC-RBAC-001, SC-RBAC-002, SC-RBAC-008, SC-RBAC-009, SC-RBAC-010, SC-RBAC-011, SC-RBAC-013
 
 #### Screen: Double-Gate Validation (Ma trận phân quyền — Lớp 1 Frontend + Lớp 2 Backend)
 
@@ -101,6 +101,7 @@
 | SC-RBAC-010 | Verify ma trận mặc định — hàng Quản lý Người dùng | Ma trận phân quyền | Ma trận Xem/Sửa theo Role | REQ-RBAC-005 | DOC-v1.4-01 | Ma trận phân quyền mặc định | Xem hàng "Quản lý Người dùng", đối chiếu Y/N từng cột | Super Admin Xem=Y/Sửa=Y, Admin Xem=N/Sửa=N, Biên tập viên Xem=N/Sửa=N, Viewer Xem=N/Sửa=N | P2 | Structural | NEW |
 | SC-RBAC-011 | Verify ma trận mặc định — hàng Phân quyền tính năng | Ma trận phân quyền | Ma trận Xem/Sửa theo Role | REQ-RBAC-005 | DOC-v1.4-01 | Ma trận phân quyền mặc định | Xem hàng "Phân quyền tính năng", đối chiếu Y/N từng cột | Super Admin Xem=Y/Sửa=Y, Admin Xem=N/Sửa=N, Biên tập viên Xem=N/Sửa=N, Viewer Xem=N/Sửa=N | P2 | Structural | NEW |
 | SC-RBAC-012 | Admin CMS không thấy menu Phân quyền | Double-Gate Validation (Ma trận phân quyền — Lớp 1 Frontend + Lớp 2 Backend) | Lớp 1 — Frontend (Sidebar & Actions, theo module đích) | REQ-RBAC-006 | DOC-v1.4-01 | Đăng nhập role Admin CMS | Xem sidebar nhóm "Phân quyền" | Menu con "Phân quyền tính năng" KHÔNG hiển thị (chỉ Super Admin thấy) | P2 | UI | NEW |
+| SC-RBAC-013 | Ma trận phân quyền hiển thị đủ/đúng 4 hàng module thuộc phạm vi v1.4 | Ma trận phân quyền | Ma trận Xem/Sửa theo Role | REQ-RBAC-005 | DOC-v1.4-01 | Đang ở màn "Phân quyền tính năng", chưa thao tác gì | Xem toàn bộ bảng ma trận | Hiển thị đủ 4 hàng module thuộc phạm vi 1.3/1.4 (Landing Page (LDP)/Quản lý Tin tức/Quản lý Người dùng/Phân quyền tính năng), đúng tên, đúng thứ tự — không thiếu/thừa hàng nào | P2 | UI | NEW (gap — Field/dropdown-row completeness check, cùng lớp SC-LDP-075, phát hiện qua review-tc `review-report-v1.4-USER-RBAC.md` finding M3, xem `analyze-requirements/references/init.md` §Dropdown/Enum option-list completeness) |
 
 #### Source Detail per Scenario
 
@@ -142,6 +143,12 @@
 
 **Source Location:** `DOC-v1.4-01 §III.4.c "Ma trận phân quyền mặc định tham chiếu", page 16-17`
 **Analyst Note:** Chỉ verify 4 hàng có ghi chú "Thuộc phạm vi 1.3" (đúng scope phân tích). 6 hàng còn lại (Pages/Sections/Blocks/Menu/Banner/FAQ) đánh dấu "Ngoài phạm vi 1.3" → không viết SC riêng, xem C-CMS-002. **2026-07-21:** tách thành 4 SC theo 4 module/hàng độc lập (008 LDP/009 Quản lý Tin tức/010 Quản lý Người dùng/011 Phân quyền tính năng) — mỗi hàng là 1 module có ma trận Y/N riêng biệt, pass/fail không liên quan tới hàng khác (VD hàng LDP đúng không đảm bảo hàng Quản lý Người dùng cũng đúng). Trước đây gộp cả 4 hàng vào 1 SC-RBAC-007, vi phạm 1-SC-1-objective.
+
+##### SC-RBAC-013 — Field/dropdown-row completeness (ma trận đủ 4 hàng module)
+**Source Quote:** không có trong PRD dạng SC riêng — cùng đoạn trích §III.4.c đã dùng cho SC-RBAC-008/009/010/011 ở trên (4 hàng "Thuộc phạm vi 1.3": Landing Page (LDP)/Quản lý Tin tức/Quản lý Người dùng/Phân quyền tính năng).
+
+**Source Location:** `DOC-v1.4-01 §III.4.c "Ma trận phân quyền mặc định tham chiếu", page 16-17`
+**Analyst Note:** SC-RBAC-008..011 mỗi SC chỉ verify ĐÚNG Y/N của 1 hàng riêng lẻ — không có SC nào verify bản thân bảng ma trận hiển thị ĐỦ cả 4 hàng (không thiếu/thừa hàng nào), cùng lớp gap "Field/Column/Dropdown-Option completeness" đã hóa rule vào skill sau BUG-004 (PROMO)/SC-LDP-075 (dropdown Template). **Phát hiện 2026-07-30 qua `review-tc` (finding M3, `11_tc-review/review-report-v1.4-USER-RBAC.md`):** TC_04.9 (sheet RBAC, comprehensive mode) đã được generate đúng tinh thần completeness-check nhưng KHÔNG có SC gốc chính thức đứng sau → orphan ở tầng truy vết. Bổ sung SC-RBAC-013 để TC_04.9 có SC tham chiếu, theo đúng tiền lệ SC-LDP-075.
 
 **✅ C-CMS-002 RESOLVED (2026-07-20):** User xác nhận 6 module kia đã phát triển ở version trước, QC không join test — SC-RBAC-008..011 giữ nguyên phạm vi 4 hàng "Thuộc phạm vi 1.3".
 

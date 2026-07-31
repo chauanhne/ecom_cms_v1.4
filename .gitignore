@@ -23,3 +23,6 @@
 # Claude local
 .claude/
 .playwright-mcp/
+
+# LibreOffice lock files
+.~lock.*#
