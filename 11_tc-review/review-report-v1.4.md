@@ -798,3 +798,108 @@ G1 (≥70): PASS ✅ cho cả 3 sheet. **Verdict: 100/100 — APPROVED cho toàn
 **Còn lại (không tính điểm, đã ghi nhận Info từ recheck trước, chưa xử lý — cần quyết định riêng, không phải lỗi):**
 - I1: Toàn bộ Title Channel Render (`Cms_LDP` phần channel-render cũ/`LDP_Camera`/`LDP_Campaign`/`LDP_Internet`) dùng `":"` thay vì `"→"` theo §B.1 — hệ thống, ảnh hưởng ~150+ TC, không riêng phạm vi lần fix này, cần quyết định riêng có đáng đổi hàng loạt hay giữ nguyên convention đã ổn định.
 - I2: Chưa có TC verify pristine-default cho Toggle "Bật/tắt location" — gợi ý bổ sung, không bắt buộc (REQ-LDP-048 đã xác nhận field chưa có hành vi).
+
+
+---
+
+# Review — 2026-08-07 · module **CMS_LDP** (bộ TC rebuild, fragment)
+
+> **Mode:** Agent (subagent `general-purpose` độc lập — KHÔNG chia sẻ context với phiên tạo TC cùng ngày)
+> **File review:** `03_test-cases/v1.4/fragments/TC-CMS_LDP-v1.4.xlsx` · sheet `Cms_LDP` (232 TC, rows 9–267 + 29 dòng nhãn)
+> **Baseline phân tích:** `02_analyze-requirements/v1.4/cms_ldp/` (38 REQ · 232 SC, rebuild 2026-08-06)
+> **Mode TC:** `standard` (theo MEMORY §9) → skip R1-17/R2-13/R2-14
+> **Score: 89/100 — 🟡 CONDITIONAL** · Quality Gate G1 (≥70): ✅ **PASS**
+
+| Severity | Count |
+|----------|-------|
+| 🔴 CRITICAL | 0 |
+| 🟠 MAJOR | 2 |
+| 🟡 MINOR | 5 |
+| 🔵 INFO | 5 |
+
+`Score = 100 - (0×5 + 2×3 + 5×1) = 89`
+
+> **Lưu ý phương pháp:** file chưa từng mở bằng Excel nên không có cached formula value → reviewer đã copy ra scratchpad, recalc bằng LibreOffice headless để resolve cột A/AM/AN/AO (file gốc KHÔNG bị đụng). Số section 5 template + field list được đối chiếu **trực tiếp với PRD `.docx`** (`00_input/v1.4/CMS_LDP/ISC_FPTvn_2.0_CMS_Channel_v1.3_PRD_v1.0 (1).docx`), không chỉ tin file phân tích. Cả 2 MAJOR đã được **verify độc lập lần 2** bằng đọc thẳng cell Excel + grep scenario_map/MEMORY trước khi ghi report này.
+
+## 🔴 CRITICAL
+Không có.
+
+## 🟠 MAJOR
+
+### M1 · `R2-15` + `R3-02` — TC_01.61 (row 79, cột I): gate completeness Bước 2 nói "10 trường" nhưng chỉ liệt kê 9, và đếm sai số trường bắt buộc (3 thay vì 4)
+Nguyên văn Expected step 4:
+> `4. Form hiển thị ĐỦ 10 trường đúng 2 nhóm — nhóm "Thông tin cơ bản": URL Slug*, Tên chiến dịch*, Mục tiêu trang*, Thời gian hiệu lực, Redirect khi hết hạn, Màu nền toàn trang; nhóm "SEO": Meta Title, OG Image, Meta Description + khung "Xem trước hiển thị tìm kiếm Google"; 3 trường bắt buộc có dấu * — không thiếu, không thừa trường`
+
+- Đếm thật: 6 (cơ bản) + 3 (SEO) = **9 tên trường**, không phải 10. Thiếu trường URL Slug thứ hai — PRD `§III.1.c` tách thành **2 dòng riêng**: `STT2 URL Slug (Subpath Prefix)` = Select và `STT3 URL Slug (level 3)` = Text.
+- PRD đánh `Y` (bắt buộc) cho `STT 1–4` → **4 trường bắt buộc** (Tên chiến dịch, URL Slug cấp 1, URL Slug cấp 3, Mục tiêu trang), không phải 3.
+- **Tự mâu thuẫn trong cùng sheet:** TC_01.221 (row 254) Precondition đếm đúng ("*đã lưu đầy đủ 10 trường … URL Slug 2 cấp…*"); TC_01.75 và TC_01.76 (rows 94–95) mỗi TC chứng minh riêng 1 cấp slug là bắt buộc độc lập.
+
+**Tác động:** đây là TC gate DUY NHẤT bảo vệ Bước 2 khỏi việc thiếu trường. Tester đếm được 9 nhưng đề bài nói 10 → không kết luận được Pass/Fail. Đúng failure mode mà R2-15 sinh ra để chặn (tiền lệ BUG-004, PROMO v1.3).
+**Đề xuất:** tách thành `URL Slug cấp 1 (Select danh mục)*` + `URL Slug cấp 3 (nhập tay)*` → đủ 10; sửa `3 trường bắt buộc` → `4 trường bắt buộc`; nêu rõ khung "Xem trước SEO" là element phụ, không tính vào 10 trường.
+
+### M2 · `R3-13` + `R3-02` — TC_01.143 (row 167, cột I): assert cứng field "Giá" KHÔNG cho sửa, trong khi bảng field-level của chính PRD nói ngược lại và `C-CMSLDP-04` còn OPEN
+Nguyên văn: `… danh sách gói mỗi tab × (Ảnh banner, Tên gói + Giá [không cho sửa theo PRD], Tốc độ Download/Upload, …)`
+
+PRD `§VI.B.3 STT4` chứa **cả 2 phát biểu trong cùng 1 ô**:
+- văn xuôi: `"Ảnh banner gói, Tên gói, Giá (VNĐ/tháng) (những trường này không cho chỉnh sửa)"`
+- bảng con field-level ngay dưới: `Ảnh banner gói, URL → Cho chỉnh` · `Tên gói → Disable field này` · **`Giá (VNĐ/tháng) → Cho chỉnh`**
+
+3 bằng chứng độc lập cho thấy TC chọn sai phía:
+1. `MEMORY.md §6 C-CMSLDP-04` (🟡 **OPEN**) — Analyst Note: *"Đề xuất: tin bảng con chi tiết (chỉ 'Tên gói' disable) … **cần BA xác nhận trước khi assert cứng**"*; cột Impact ghi *"Cần chốt trước khi viết Expected cứng cho field Giá của template Internet."*
+2. **TC_01.145** (row 169, `products-sa`, cùng template, cùng section PRD) ghi `Tên gói [disable], Giá` → coi Giá **sửa được**. 2 TC trong cùng sheet nói trái nhau.
+3. PRD `§VI.A` + 4 template còn lại đều để Giá sửa được.
+
+**Tác động:** build ĐÚNG (Giá sửa được) sẽ bị đánh **FAIL** ở 1 TC Priority High. Cùng lớp lỗi mà recheck 2026-08-06 đã flag MAJOR ("khẳng định … chưa BA xác nhận → rủi ro fail nhầm build đúng").
+**⚠️ Root cause ở tầng SC, không phải bước convert:** wording `Tên gói + Giá [không cho sửa theo PRD]` được copy **verbatim** từ `SC-LDP-143` trong `test_scenario_map.md` → khi fix cần sửa **cả SC lẫn TC**, nếu không lần regenerate sau sẽ tái phát.
+**Đề xuất:** đổi thành `Tên gói [disable], Giá [cho chỉnh — theo bảng field-level §VI.B.3]`, HOẶC chuyển sang dạng ghi-nhận-không-kết-luận giống cách TC_01.228 xử lý `C-CMS-021`; thêm `C-CMSLDP-04` vào Remark trong cả 2 phương án.
+
+## 🟡 MINOR
+
+| # | Check | TC / Row | Vấn đề | Đề xuất |
+|---|-------|----------|--------|---------|
+| m1 | `R3-13` | TC_01.34 (r46) · TC_01.218 (r250) · TC_01.176 (r203) | Assert cứng Expected dựa trên clarification còn OPEN mà KHÔNG flag ở Remark. TC_01.34/218 dựa `C-CMSLDP-02` (Nháp đủ 3 bước — bằng chứng duy nhất là demo `openLdpEditor()`, PRD §III.1.a đọc như 3 bước cho MỌI trường hợp); TC_01.176 dựa `C-CMSLDP-05` (danh sách section có toggle location lệch PRD vs demo). MEMORY nói rõ: *"Cần BA xác nhận để chốt Expected của SC-LDP-034/218"*. Sheet đã làm ĐÚNG pattern này ở 16 TC khác (điển hình TC_01.228) | Nối `\| C-CMSLDP-02 (resp. -05) còn OPEN — cần BA chốt trước khi kết luận Pass/Fail` vào Remark; siết Title TC_01.176 để nêu đúng 4 vị trí theo PRD (title hiện rộng hơn body) |
+| m2 | `R4-01` + `R3-04` | TC_01.50 · TC_01.151–160 · TC_01.200 (**51 occurrence**, verify lại: 51 vs 0) | Dùng tên template `LDP SA (FPT Play)` trong khi MỌI nguồn khác dùng `LDP SA - FPT Play`: PRD `§VI.B.4`, cả 9 dòng field-inventory trong `test_data_catalog.md`, **và chính dòng nhãn Block row 175 của sheet này**. Hậu quả cụ thể: TC_01.152–160 Step 5 yêu cầu đối chiếu dòng `"LDP SA (FPT Play) / <code>"` của bảng inventory + Remark CẤM đọc lại PRD → **không có dòng nào mang key đó tồn tại** | Normalize 12 TC về `LDP SA - FPT Play`, hoặc thêm alias vào header bảng inventory. (Giá trị dropdown filter `LDP SA` ở TC_01.3/15 là ĐÚNG — chuỗi UI khác) |
+| m3 | Dangling reference | TC_01.119 · .128 · .139 · .151 · .161 | Remark trỏ `bảng cấu trúc template trong test_data_catalog.md` — bảng tên đó KHÔNG tồn tại (file có 4 bảng data + `Field inventory 49 section-instance`) | Trỏ về `bảng "Field inventory 49 section-instance"` (đã encode `Section <n>/<code>` per template → chính là nguồn đúng cho số + thứ tự) |
+| m4 | Nội bộ mâu thuẫn | TC_01.111 (r132) | Remark: *"đối chiếu bảng Field inventory … **KHÔNG đọc lại PRD**"* nhưng Step 4: *"Đối chiếu … với bảng cấu trúc section chuẩn của template **trong PRD**"* — 2 chỉ dẫn trái nhau, 1 cái bị cái kia cấm | Sửa Step 4 trỏ về bảng inventory (nhất quán 49 TC sibling + `RISK-CMSLDP` về PRD gộp field) |
+| m5 | `R3-01` / `R4-05` | TC_01.212 (r242) · TC_01.213 (r243) | Step 2 ghi `chọn template` không nêu template nào, trong khi ~65 TC sibling đều nêu rõ (`chọn template "LDP Camera AI"`) → run không deterministic cho vibe-test/automation | Ghi rõ `chọn template "LDP Camera AI"` ở cả 2 |
+
+## 🔵 INFO (không trừ điểm)
+
+- **i1 — Gap ở tầng PHÂN TÍCH (không phải lỗi convert): chưa có TC nào verify thư viện "Thư viện Sections" hiển thị đủ 17 khối component.** PRD `§VI.A` liệt kê đúng **17 mã** component tái sử dụng; `TC_01.92` (SC-LDP-092) chỉ check cấu trúc pane ("mỗi item có tên + mô tả + nút +"), KHÔNG check tính đầy đủ danh sách. Xếp INFO chứ không phải R2-15 MAJOR vì trigger của R2-15 là *"Version MEMORY liệt kê ≥2 …"* — mà bản phân tích rebuild chưa từng liệt kê thư viện này (`MEMORY §4.1 REQ-LDP-017` chỉ quote Bước 6.1–6.3) → gap sinh ra ở **upstream**. **Khuyến nghị:** +1 SC +1 TC "Check thư viện Sections hiển thị đủ 17 khối component tái sử dụng" qua `/analyze-requirements --update` rồi `/generate-tc --sync`.
+- **i2 — `R2-16` / `R2-17` = N/A**, không verify được: fragment độc lập không có sheet `RTM`/`Dashboard`. **Phải chạy lại sau `/generate-tc --sync`.** Thay thế một phần: 38/38 REQ-LDP trong MEMORY đều xuất hiện ở cột B, 0 orphan, 0 REQ không dùng.
+- **i3 — Lỗi `#NAME?` ở `I3`/`C4`**: hệ quả đã biết của fragment độc lập (2 formula trỏ sheet `Summary` chỉ có ở TC-MASTER). Đã xác nhận đây là **2 cell lỗi DUY NHẤT** toàn sheet → không tính finding.
+- **i4 — PRD title-vs-body lag còn áp cho cả LDP Thu Lead.** Đếm mã section trong thân PRD: Camera AI 8 · Wi-Fi 7 **10** (tiêu đề ghi "9 Sections") · Internet **11** (tiêu đề "10 Sections") · SA 9 · Thu Lead **11** (mục lục ghi "9 Sections", heading thân bài ghi 11). Cả 5 TC gate assert theo **thân bài** → **ĐÚNG**; 8+10+11+9+11 = 49 = đúng số dòng bảng field-inventory. Ghi lại để không ai "sửa ngược" về số ở tiêu đề — `C-CMS-017` hiện chỉ document Wi-Fi 7 và Internet, **nên bổ sung Thu Lead**.
+- **i5 — Nén setup-step là nhất quán, KHÔNG vi phạm R3-06.** ~50 TC nén phần vào wizard thành 1 step (`Nhấn "Tạo LDP mới", chọn template "X", nhập đủ trường bắt buộc Bước 2 rồi vào Bước 3`) — 3 động từ nhưng là 1 hành động setup logic, áp dụng đồng nhất, có giá trị cụ thể. Giữ nguyên có chủ đích.
+
+## Version-Specific Checks
+
+| Check | Result |
+|-------|--------|
+| CARRIED TCs included (Remark tag) | **N/A** — 232/232 SC Lifecycle `NEW`, 0 CARRIED → không kỳ vọng tag, không có tag (`R2-11`, `R4-09` sạch) |
+| DEPRECATED TCs removed | **Y** — 0 DEPRECATED trong MEMORY §4, 0 TC tồn dư (`R2-12` sạch) |
+| MODIFIED scenarios regenerated | **N/A** — 0 MODIFIED (`R2-02` sạch) |
+| RTM: mọi Req ID có row + đủ term COUNTIF | **N/A — chưa verify được** (fragment không có sheet RTM). Chạy lại sau consolidate |
+| RTM: row "Tổng" range SUM bao hết Req ID | **N/A — chưa verify được**. Chạy lại sau consolidate |
+| Dashboard: mọi sheet TC có row tương ứng | **N/A — chưa verify được**. Chạy lại sau consolidate |
+| Cột A/AM/AN/AO vẫn là formula | **Y** — 232/232 dòng còn formula sống ở cả 4 cột, 0 giá trị tĩnh (`R1-01`, `R4-11` sạch) |
+| Mode-aware (R1-17/R2-13/R2-14) | **Skipped** — MEMORY §9 Mode = `standard` |
+
+## Đã verify sạch — phạm vi đã cover
+
+**R1 Structural (17/17 check, 0 finding):** 0 duplicate ID · `TC_01.1..232` liên tục (29 dòng nhãn đều có cột C rỗng nên COUNTA bỏ qua đúng) · **R1-04: 0 mismatch Steps/Expected trên cả 232 TC** (đếm từng dòng đánh số bằng script — đây thường là check bị vi phạm nhiều nhất) · 0 Req ID/DOC Source rỗng · 232/232 Title bắt đầu `"Check "` (≥27 ký tự, TB 76) · 0 Pre-condition rỗng (132 giá trị khác nhau) · 0 Steps/Expected rỗng · Priority đúng enum {High 102, Medium 98, Low 32} · Group đúng enum {Functional 145, UI 83, Integration 4} · Origin/Review/Automated/Script nhất quán · **R1-15: cột N–AL rỗng 100%** trên 232 dòng · meta `C2`/`C3` đủ · **format sạch: 232 dòng Arial 10 + thin border 4 phía, 29 dòng nhãn đúng convention fill (Screen `FF729FCF` bold cột A / Block `FFAFD095` cột B) — KHÔNG tái phát drift F1/F2 border-font của 2026-07-23**; 8 nhóm data-validation đủ; `freeze_panes = B25` khớp các fragment v1.4 khác.
+
+**R2 Coverage:** **R2-01: 0 SC thiếu TC** — mapping verify bằng script (không tin lời tuyên bố): 232/232 Remark mở đầu bằng tag `SC-LDP-xxx`, `TC_01.n ↔ SC-LDP-00n` đúng cho MỌI n từ 1→232, 0 drift, 0 tag orphan, 0 SC bị viết 2 lần (`R4-06` sạch) · **cấu trúc Block khớp row-for-row**: 3 Screen + 26 Block trong sheet tái hiện đúng 26 SC-range của `MEMORY §3` (cả 26 range và số lượng khớp) · **R2-15 verify từng mục, mọi con số đúng nguồn**: bảng 8 cột · dropdown Template 7 mục (đúng `C-CMS-016` RESOLVED) · Trạng thái 5 mục · Drawer 6 mục · số dòng/trang 4 giá trị · 5 thẻ template · **49/49 section-instance có đúng 1 TC field-completeness, map 1-1 lên 49 dòng bảng inventory đúng template + đúng thứ tự STT** · 5 TC gate assert 8/10/11/9/11 section — **cả 5 con số confirmed bằng đếm mã section trong thân PRD** (chỉ TC_01.61 đếm sai → M1) · R2-03/R2-08 cân bằng 2 chiều (125 TC assert chặn/negative, 107 positive) · R2-04 boundary khớp `test_data_catalog.md` tuyệt đối (255/256, 60/61, 160/161, 2MB/2.1MB, End=Start−1, 1 trang vs 2 trang) · R2-05 83 UI TC · R2-06/07: 0 SC blocked, 32/32 SC Low đều có TC.
+
+**R3 Content:** **R3-14 (pristine default) SẠCH và đã verify thay vì tin lời khai** — 15 TC có chữ "mặc định/default/pristine", 6 TC thật sự claim init-state và **cả 6 đều verify trên surface vừa mở** (TC_01.17, .45, .67, .174, .177, .186 — vd *"Quan sát … NGAY KHI màn vừa mở (chưa click/chọn gì)"*, *"verify trực tiếp trên form vừa mở, KHÔNG suy từ bản ghi đã lưu"*); 9 TC còn lại dùng "mặc định" ở nghĩa khác (rule maxlength mặc định, giá trị áp khi để trống, checkbox có nhãn "Mặc định", "3 bước mặc định") → **0 anti-pattern lớp BUG-005** · R3-01/03/09: 0 step tham chiếu dữ liệu mà không có giá trị cụ thể, 0 step click không rõ element; data inline thật (`khuyen-mai`, `km-t5`, `//km-t5//`, `zzzz999`, `#0a1628`, `#GGGGGG`, `12345`, `abc xyz`, `QCTEST-*`, `<script>alert(1)</script>`, `javascript:alert(1)`, `.svg`, `2.1MB`) · R3-11/15: 0 step >200 ký tự, 0 placeholder chưa resolve · R3-08 tách đúng (precondition = state/quyền, login+navigate ở Steps) · **R3-13 spot-check >10 TC trên 8 Block khác nhau** (bảng danh sách `§10.1 STT7–14`; filter `STT3–5`; BR11 4-trạng-thái/toggle; dialog Xóa `§10.4` — khớp **verbatim** cả tên bản ghi mẫu; phân trang `STT15–17`; `§III.1.c STT1–10`; `§VI.B.*` cho 49 TC section; demo `openLdpEditor()` cho TC_01.217–220) → suy luận chặt, không bịa rule, chỉ M2 bị drift · **xử lý clarification mẫu mực ở TC_01.228** (`C-CMS-021`): Step 5 ghi nhận HTTP status thực tế, Expected nói rõ *"KHÔNG tự kết luận Pass/Fail cho tới khi BA xác nhận"*, Remark lặp lại trạng thái OPEN · **coverage bảo mật mang đúng "scar tissue" của dự án**: TC_01.90 và TC_01.206 test escape bằng đúng lớp payload `</script>` từng làm hỏng vĩnh viễn bản ghi ở PROMO (BUG-001), assert được khả năng mở lại + không sinh bản ghi trùng, Pre-condition/Remark định tuyến run sang bản ghi dùng-một-lần — khớp `RISK-CMSLDP-01/02` + cảnh báo trong catalog.
+
+**R4 Consistency:** **R4-02: 0 mismatch priority** — 232/232 map đúng P1→High, P2→Medium, P3→Low theo `MEMORY §4`; Group cũng khớp Test Type cả 232 · **R4-07: 0 mismatch DOC Source** — cột C khớp MEMORY per-SC tuyệt đối (DOC-v1.4-18 ×145, DOC-v1.4-20 ×50, DOC-v1.4-16 ×37) · R4-03/05 thứ tự step đồng nhất (2 biến thể first-step, đều đúng theo screen) · R4-08 không lẫn module · R4-10 N/A.
+
+## Khuyến nghị (thứ tự ưu tiên)
+
+1. **Fix M1 + M2 TRƯỚC khi dùng sheet này làm cơ sở vibe-test/automation** — cả 2 đều có thể tạo verdict SAI ở TC Priority High (M1 làm gate completeness không chạy được; M2 fail nhầm build đúng). **M2 phải sửa cả `SC-LDP-143` trong `test_scenario_map.md`**, nếu không regenerate lần sau sẽ tái phát.
+2. Fix m1–m5 luôn trong cùng lượt — tất cả là sửa 1 cell.
+3. **Sau đó consolidate vào TC-MASTER v1.4 rồi `/review-tc --recheck`** để đóng `R2-16`/`R2-17` (không đánh giá được trên fragment độc lập). Lưu ý consolidate phải reconcile với **259 TC đang nằm ở sheet `Cms_LDP` của TC-MASTER** mà `CLAUDE.md` ghi là STALE hoàn toàn (ID SC cũ, không tương thích).
+4. Cân nhắc i1 (thư viện 17 component) + bổ sung Thu Lead vào `C-CMS-017` (i4) ở lượt `/analyze-requirements --update` tiếp theo.
+5. **Không chặn approval nhưng chặn execution: `RISK-CMSLDP-08` — URL CMS admin trên STG vẫn chưa xác nhận** → chưa TC nào trong 232 TC chạy được. Nên giải quyết trước chu kỳ review sau để `C-CMSLDP-01..05` được phân giải bằng thực nghiệm thay vì tranh luận tài liệu.
+
+> **Theo nguyên tắc skill: KHÔNG sửa TC nào — toàn bộ finding trên CHƯA được fix.** File chỉ được đọc, không bị ghi.
