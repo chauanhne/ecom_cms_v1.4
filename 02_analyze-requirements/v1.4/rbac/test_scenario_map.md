@@ -3,8 +3,8 @@
 > Tách từ `test_scenario_map.md` (v1.4 root, CMS gộp 4 module) — 2026-07-30, theo yêu cầu user tách CMS thành các folder module riêng (LDP/TAG/USER/RBAC), đối xứng với `phonggiaodich/`. Lịch sử phân tích đầy đủ trước khi tách: xem `../MEMORY.md` (bản CMS gộp cũ, giữ lại làm index).
 
 ## Tổng quan
-- Tổng số scenarios: 12 (NEW: 12, MODIFIED: 0, CARRIED: 0).
-- Phân bổ priority: P1: 7 | P2: 5 | P3: 0
+- Tổng số scenarios: 13 (NEW: 13, MODIFIED: 0, CARRIED: 0). **✅ Update 2026-08-03 (health-check fix drift):** SC-RBAC-013 (Field/dropdown-row completeness — thêm 2026-07-31 khi fix review-tc finding M3, xem `MEMORY.md` §3) đã có trong bảng detail bên dưới nhưng dòng tổng quan này chưa từng được cộng — sửa lại 12→13.
+- Phân bổ priority: P1: 7 | P2: 6 | P3: 0
 
 ## Block Definitions (Screen → Block → Fields/Rules)
 

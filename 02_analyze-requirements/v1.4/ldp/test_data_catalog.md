@@ -20,6 +20,7 @@
 | Meta Description | text 150-160 ký tự (gợi ý SEO) | ký tự thứ 161 trở lên (→ chặn nhập, validation cứng — C-CMS-008 RESOLVED 2026-07-20) | **160 ký tự (hợp lệ), 161 ký tự (chặn nhập)** | §III.1.c STT10 |
 | Trạng thái hoạt động | Đang chạy / Hết hạn / Nháp / Tạm ẩn (4 giá trị cố định) | — | Nháp → Đang chạy: sửa record + bấm "Hoàn thành" (thay vì "Lưu nháp") — C-CMS-007 RESOLVED 2026-07-20 | §III.1.b BR11 |
 | Rich Text Editor (tiêu đề/tên section...) | text bất kỳ, độ dài tùy ý (hệ thống KHÔNG giới hạn ký tự — BR04) | — | text rất dài (VD 5000 ký tự) → verify không bị cắt/lỗi layout | §III.1.b BR04/BR09 |
+| Nền section (per-section, ~19 vị trí toàn 3 template) — mã đại diện `info-usp`/`detail-cam`/... | mã HEX hợp lệ (Màu nền) + JPEG/PNG/WEBP (Ảnh nền), độc lập với Màu nền toàn trang | mã HEX sai định dạng (→ chặn nhập, tùy component) | để trống → không ghi đè, section theo mặc định/Màu nền toàn trang nếu có | DOC-v1.4-16 §6.2-6.4/6.6-6.7, §7.2-7.7/7.9, §8.2-8.4/8.6-8.9 (gap chủ động, NEW 2026-08-03, REQ-LDP-047) |
 
 ### Component "Khối Card gói cước tiêu chuẩn (Internet/SA)" — mã `products-inet` / `products-sa`
 | Field | Valid | Invalid | Boundary | Nguồn |
@@ -65,14 +66,16 @@
 
 > **Lưu ý (C-CMS-004/005 RESOLVED 2026-07-20):** mã chuẩn = `timer-camp-countdown` (xuất hiện thống nhất trong cả 4 template chi tiết Campaign/Internet/SA; bảng thư viện §VI.A ghi `timer-cam-countdown` (thiếu chữ "p") là lỗi typo — user đã xác nhận mã đúng). Component `compare-camp`/`compare-lead`/`experience-sa`/`categories-sa`/`pricing-sa`/`sports-sa`/`commentators-sa`/`detail-cam`/`app-cam`/`playbox-inet`/`pricing-inet` là block riêng theo từng template, KHÔNG nằm trong bảng "Thư viện Khối Component Tái sử dụng" 17 mục (chỉ liệt kê khối dùng chung ≥2 template, bảng đó chỉ mang tính tham khảo bổ sung) — user xác nhận đúng cách hiểu này, tra field spec ở đúng bảng template tương ứng.
 
-### Danh sách LDP — filter/search/phân trang/xóa (DOC-v1.4-03, NEW 2026-07-20 (3))
+### Danh sách LDP — filter/search/phân trang/xóa (DOC-v1.4-03, NEW 2026-07-20 (3); corroborate + bổ sung DOC-v1.4-16, 2026-08-03)
 | Field | Valid | Invalid | Boundary | Nguồn |
 |-------|-------|---------|----------|-------|
-| Search "Tìm tên trang / URL..." | khớp 1 phần tên trang (VD "Khuyến mãi") hoặc URL (VD "km-internet") | từ khóa không khớp bản ghi nào (→ danh sách rỗng) | — | Ảnh `danh sach LDP.png` |
-| Filter Template | 1 trong 5: LDP Camera AI/LDP SA/LDP Internet/LDP Campaign Wi-Fi 7/LDP Thu Lead, hoặc "Tất cả template" | — | — | Ảnh `danh sach LDP.png` |
-| Filter Trạng thái | 1 trong 4: Đang chạy/Hết hạn/Nháp/Tạm ẩn, hoặc "Tất cả trạng thái" (mặc định) | — | — | Ảnh `danh sach LDP.png` + BR11 (default filter) |
-| Phân trang (số dòng/trang) | 10/trang (mặc định, quan sát được trong ảnh) | — | 4 bản ghi hiện đủ trong 1 trang (mẫu ảnh) — cần data >10 bản ghi để test chuyển trang thật | Ảnh `danh sach LDP.png` |
-| Xóa LDP (dialog xác nhận) | Xác nhận → xóa vĩnh viễn, biến mất khỏi danh sách. Áp dụng mọi trạng thái (Đang chạy/Hết hạn/Nháp/Tạm ẩn) | Hủy → không xóa, đóng dialog, LDP giữ nguyên | — | User confirm chat 2026-07-20 (3): dialog "Xóa Landing Page?" + "Trang '[Tên trang]' sẽ bị xóa vĩnh viễn. Hành động này không thể hoàn tác." + nút Hủy/Xác nhận |
+| Search "Tìm tên trang / URL..." | khớp 1 phần tên trang (VD "Khuyến mãi") hoặc URL (VD "km-internet") | từ khóa không khớp bản ghi nào (→ danh sách rỗng) | — | Ảnh `danh sach LDP.png` + DOC-v1.4-16 §10.1/10.3 (corroborate) |
+| Filter Template | 1 trong 5: LDP Camera AI/LDP SA/LDP Internet/LDP Campaign Wi-Fi 7/LDP Thu Lead, hoặc "Tất cả template" (SC-LDP-075 giữ 6 mục, xem C-CMS-016) | — | ⚠️ "Custom HTML" (mục thứ 7) — 2/2 nguồn quan sát demo (DOC-v1.4-04 + DOC-v1.4-16) đều thấy, nhưng KHÔNG đưa vào SC chính thức (C-CMS-016 REVERTED, chờ BA/STG) | Ảnh `danh sach LDP.png` + DOC-v1.4-16 §10.1 STT4 |
+| Filter Trạng thái | 1 trong 4: Đang chạy/Hết hạn/Nháp/Tạm ẩn, hoặc "Tất cả trạng thái" (mặc định) | — | — | Ảnh `danh sach LDP.png` + BR11 (default filter) + DOC-v1.4-16 §10.1 STT5 (corroborate) |
+| Phân trang (số dòng/trang) | **4 giá trị: 5/10/20/50** (10/trang mặc định) | — | 1 trang duy nhất (≤ số dòng đang chọn) → Previous/Next disable; ≥2 trang → cả 2 nút active | Ảnh `danh sach LDP.png` (10/trang) + DOC-v1.4-16 §10.1 STT16-17 (bổ sung đủ 4 giá trị + rule disable, NEW SC-LDP-241/242, 2026-08-03) |
+| Xóa LDP (dialog xác nhận) | Xác nhận → xóa vĩnh viễn, biến mất khỏi danh sách. Áp dụng mọi trạng thái (Đang chạy/Hết hạn/Nháp/Tạm ẩn) | Hủy → không xóa, đóng dialog, LDP giữ nguyên | — | User confirm chat 2026-07-20 (3): dialog "Xóa Landing Page?" + "Trang '[Tên trang]' sẽ bị xóa vĩnh viễn. Hành động này không thể hoàn tác." + nút Hủy/Xác nhận — **corroborate verbatim 100% bởi DOC-v1.4-16 §10.4** (cùng dùng tên bản ghi mẫu "Khuyến mãi Internet Tháng 5") |
+
+> **Dữ liệu mẫu tham khảo (DOC-v1.4-16 §10.2, 4 bản ghi minh họa cho demo):** "Khuyến mãi Internet Tháng 5" (LDP Internet, Đang chạy, có switch) · "Sự kiện FPT Play 2026" (LDP SA, Hết hạn, "—") · "Camera AI Tháng 6" (LDP Camera AI, Đang chạy, có switch) · "Wi-Fi 7 Launch" (LDP Campaign Wi-Fi 7, Nháp, "—") — dùng làm gợi ý đặt tên test data khi vibe-test/automation, không phải rule bắt buộc.
 
 ### Data Accuracy trên kênh — Template Camera AI (gap chủ động, NEW 2026-07-23 (5), REQ-LDP-033, sheet `LDP_Camera`)
 | Khu vực | Cách set data test | Verify | Boundary | Nguồn |

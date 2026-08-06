@@ -38,7 +38,7 @@
 | REQ-LDP-026 | — | §VI.A STT10 | SC-LDP-054, SC-LDP-055 | C-CMS-019 (RESOLVED) |
 | REQ-LDP-027 | — | §VI.A STT8/9/16 | SC-LDP-056, SC-LDP-057, SC-LDP-058 | — |
 | REQ-LDP-028 | — | §VI.B.2/3/4 (Cấu hình Popup Form đăng ký) | SC-LDP-059 | — |
-| REQ-LDP-029 | — | DOC-v1.4-03 + DOC-v1.4-04 (ảnh UI + design prototype, ngoài PRD text) | SC-LDP-060, SC-LDP-061, SC-LDP-062, SC-LDP-063, SC-LDP-064, SC-LDP-065, SC-LDP-066, SC-LDP-067, SC-LDP-068, SC-LDP-075 | C-CMS-009, C-CMS-016 |
+| REQ-LDP-029 | — | DOC-v1.4-03 + DOC-v1.4-04 + DOC-v1.4-16 (ảnh UI + design prototype + URD quan sát demo, ngoài PRD text) | SC-LDP-060, SC-LDP-061, SC-LDP-062, SC-LDP-063, SC-LDP-064, SC-LDP-065, SC-LDP-066, SC-LDP-067, SC-LDP-068, SC-LDP-075, SC-LDP-241, SC-LDP-242 | C-CMS-009, C-CMS-016 |
 | REQ-LDP-030 | — | Gap chủ động (ngoài PRD text) | SC-LDP-069, SC-LDP-070, SC-LDP-071 | C-CMS-014 |
 | REQ-LDP-031 | — | Gap chủ động, tiền lệ BUG-001/006 (ngoài PRD text) | SC-LDP-072, SC-LDP-073, SC-LDP-074 | — |
 | REQ-LDP-032 | — | DOC-v1.4-05 (ảnh UI, ngoài PRD text) | SC-LDP-076 | — |
@@ -56,15 +56,16 @@
 | REQ-LDP-044 | — | DOC-v1.4-08 (gap chủ động, mirror REQ-LDP-035) | SC-LDP-219..228 (10 SC, 5 control × Web/Mobile) | — |
 | REQ-LDP-045 | — | DOC-v1.4-08 + nguyên tắc CTA user confirm chat (mirror REQ-LDP-036) | SC-LDP-229..238 (10 SC, 5 vị trí CTA × Web/Mobile) | C-CMS-024 |
 | REQ-LDP-046 | — | Gap chủ động qua video demo (DOC-v1.4-15) | SC-LDP-239 | C-CMS-028 |
+| REQ-LDP-047 | — | Gap chủ động qua URD mới (DOC-v1.4-16, ngoài PRD text) | SC-LDP-240 | — |
 
 
 > **Cột Maps (Ref DOC):** `req_notation: none`. DOC-v1.4-01 dùng nhãn "BR-xx" trong khối Business Rules NHƯNG reset theo từng chức năng (§III.1/2/3/4 mỗi mục có BR01 riêng) → KHÔNG phải ID toàn cục, không dùng làm khóa duy nhất. Định vị dùng `§section · BRxx` hoặc `§section · STT<n>`. Xem `Project_rule.md §9` addendum 2026-07-20.
 
 
 ## 2. Coverage Summary
-- **Scenario có REQ + DOC source:** 239/239 (100%).
-- **REQ có ≥1 scenario:** 46/46 (100%).
-- Lịch sử tiến hóa đầy đủ 15 mốc cập nhật (2026-07-20 → 2026-07-23 (8)) + cập nhật 2026-07-31 (video demo DOC-v1.4-15, +REQ-LDP-046/SC-LDP-239, resolve C-CMS-014): xem `../MEMORY.md` header + `../requirement_traceability.md` cũ (trước khi tách) đã lưu ở git history, hoặc tham chiếu tóm tắt trong `../MEMORY.md` §3 Module Summary.
+- **Scenario có REQ + DOC source:** 242/242 (100%).
+- **REQ có ≥1 scenario:** 47/47 (100%).
+- Lịch sử tiến hóa đầy đủ 15 mốc cập nhật (2026-07-20 → 2026-07-23 (8)) + cập nhật 2026-07-31 (video demo DOC-v1.4-15, +REQ-LDP-046/SC-LDP-239, resolve C-CMS-014) + cập nhật 2026-08-03 (URD DOC-v1.4-16, +REQ-LDP-047/SC-LDP-240 + SC-LDP-241/242 dưới REQ-LDP-029, corroborate mạnh phần còn lại): xem `../MEMORY.md` header + `../requirement_traceability.md` cũ (trước khi tách) đã lưu ở git history, hoặc tham chiếu tóm tắt trong `../MEMORY.md` §3 Module Summary.
 
 ## 3. Clarifications — Source Quote (ambiguous text)
 
@@ -130,6 +131,12 @@
 
 **⚠️ REVERTED (2026-07-23):** User yêu cầu tổng hợp các câu hỏi cần BA xác nhận cho LDP (bao gồm cả item này) — trong lúc rà lại, user phát hiện chính design prototype `DOC-v1.4-04` có nhiều chỗ CHƯA cập nhật đúng (không đồng bộ với hệ thống thật), nên quyết định **không dùng design prototype làm căn cứ tự sửa expected result nữa**, kể cả trường hợp này (trước đây coi là "đủ rõ ràng, không cần hỏi BA"). Đã revert SC-LDP-075 về đúng 6 mục như trước khi đối chiếu design prototype. Status: **REVERTED** — không cần regenerate TC nào (khớp lại với TC-MASTER hiện có). Nếu muốn xác nhận số mục dropdown thật, cần chờ nguồn đáng tin cậy hơn (BA hoặc UI thật trên STG).
 
+**Bổ sung bằng chứng (2026-08-03, DOC-v1.4-16 — status GIỮ NGUYÊN REVERTED, KHÔNG tự sửa SC-LDP-075):**
+> "Bộ lọc template | Tất cả template | Dropdown | Các lựa chọn: Tất cả template, LDP Internet, LDP SA, LDP Camera AI, LDP Campaign Wi-Fi 7, LDP Thu Lead, Custom HTML."
+
+**Source Location:** `DOC-v1.4-16 §10.1 STT4`
+**Analyst Note:** URD mới (quan sát demo qua Playwright — phương pháp khác với đọc code prototype) liệt kê 7 giá trị TRÙNG hệt `DOC-v1.4-04`, bao gồm "Custom HTML". Đây vẫn là quan sát của CÙNG 1 demo HTML gốc (không phải STG/BA), nên dưới ngưỡng tin cậy đã chốt 2026-07-23 — KHÔNG tự sửa SC-LDP-075. Tuy nhiên 2/2 nguồn độc lập cùng thấy "Custom HTML" là tín hiệu đáng lưu tâm hơn — khuyến nghị ưu tiên BA/QC xác nhận sớm cho riêng item này.
+
 #### C-CMS-017 — Số section trên thẻ chọn template khác PRD cho 3/5 template (non-blocking, OPEN)
 **Source Quote (PRD):**
 > "1. Template: LDP Camera AI (8 Sections)" · "2. Template: LDP Campaign Wi-Fi 7 (9 Sections)" · "3. Template: LDP Internet (10 Sections)" · "4. Template: LDP SA - FPT Play (9 Sections)" · "5. Template: LDP Thu Lead (11 Sections)"
@@ -144,6 +151,12 @@
 **Analyst Note:** 2/5 template khớp đúng PRD (Camera AI=8, Campaign Wi-Fi 7=9). 3/5 template lệch: Internet PRD=10 vs ảnh=11 (+1); SA-FPT Play PRD=9 vs ảnh=10 (+1); Thu Lead PRD=11 vs ảnh=10 (−1). Đáng chú ý: sai lệch của Thu Lead (10 thay vì 11) xảy ra đúng ngay tại điểm từng bị nghi typo mục lục trước đây (`DOC-v1.4-02`, TOC ghi nhầm "9 Sections" nhưng nội dung chi tiết thật vẫn đúng 11 — xem §2 DOC-v1.4-02 trong `MEMORY.md`) — củng cố nghi ngờ số liệu Thu Lead trong các nguồn phụ (ảnh/prototype) không đáng tin bằng phần đặc tả chi tiết §VI.B của chính PRD. Theo đúng nguyên tắc vừa chốt 2026-07-23 (không dùng ảnh/prototype tự sửa expected result khi xung đột trực tiếp với PRD, xem C-CMS-016 REVERTED ở trên) — **GIỮ NGUYÊN SC-LDP-043/044/045 theo đúng số PRD (10/9/11)**, KHÔNG sửa theo ảnh.
 
 **Trạng thái:** OPEN (non-blocking) — cần BA/QC xác nhận số section thật của 3 template Internet/SA-FPT Play/Thu Lead trên hệ thống thật (STG) trước khi coi PRD hay ảnh là đúng. Không sửa SC-LDP-041/043/044/045 cho tới khi có xác nhận.
+
+**Bổ sung bằng chứng (2026-08-03, DOC-v1.4-16 — nguồn thứ 3, KHÁC LOẠI với 2 nguồn trước):**
+> "Tổng số section quan sát được: 8." (§6, Camera AI) · "Tổng số section quan sát được: 9." (§7, Campaign Wi-Fi 7) · "Tổng số section quan sát được: 10." (§8, Internet)
+
+**Source Location:** `DOC-v1.4-16 §6/§7/§8 (đầu mỗi template)`
+**Analyst Note:** Khác 2 nguồn trước (đều đọc badge ở bước 1 wizard "Chọn Template"), nguồn này đếm trực tiếp số section trong NỘI DUNG/EDITOR khi mở từng template. Camera AI=8 và Campaign Wi-Fi 7=9 khớp PRD (không đổi kết luận). **Internet=10 khớp PRD** (KHÔNG khớp badge=11 đã ghi nhận ở 2 nguồn trước) — bằng chứng thứ 2 (cùng chiều với Internet-đã-publish `DOC-v1.4-08`) ủng hộ giả thuyết "badge chọn template bị hard-code sai", không phải PRD sai. SA-FPT Play/Thu Lead ngoài phạm vi DOC-v1.4-16 (§9 tài liệu ghi rõ) nên chưa có thêm dữ liệu. Vẫn GIỮ NGUYÊN SC-LDP-041/043/044/045, không tự sửa.
 
 #### C-CMS-018 — Tab "Camera trong nhà"/"Camera ngoài trời" dường như không filter đúng danh sách combo (non-blocking, RESOLVED)
 **Source Quote (ảnh UI, đối chiếu):**

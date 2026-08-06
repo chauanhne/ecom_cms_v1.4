@@ -1,10 +1,12 @@
 # TC Review Report — v1.4 (module CMS)
 
-> Generated: 2026-07-20 · Superseded: 2026-07-21 (2) · Rebuilt-from-scratch review: 2026-07-21 (3) · Recheck sau fix: 2026-07-21 (4) · Recheck sau REORDER: 2026-07-22 · Recheck sau REGENERATE USER+RBAC: 2026-07-22 (3) · Full review (177 TC, +sheet `LDP_Camera`): 2026-07-23 · Fix + verify: 2026-07-23 · Recheck module LDP (case đặc thù Sửa/Edit): 2026-07-23 (2) · Fix MAJOR (Group enum) + verify: 2026-07-23 (3) · **Module review 2 sheet mới `LDP_Campaign`+`LDP_Internet`: 2026-07-23 (10)**
-> Mode: Agent (independent reviewer, general-purpose subagent — không biết TC do AI hay human tạo) + direct structural audit (Excel formulas/cached values, không thể giao cho agent vì agent không đọc trực tiếp .xlsx). **Từ 2026-07-23: Direct mode fallback** (`review-agent/AGENT.md` không tồn tại trong cài đặt hiện tại).
-> TC-MASTER: `03_test-cases/v1.4/TC-MASTER-v1.4.xlsx` (alias `ISC_ecp_v1.4_TC_v1_R1.xlsx`) — **287 TC** (Test Cases[LDP admin] 81 / TAG 10 / USER 23 / RBAC 13 / LDP_Camera 52 / LDP_Campaign 52 / LDP_Internet 56).
+> Generated: 2026-07-20 · Superseded: 2026-07-21 (2) · Rebuilt-from-scratch review: 2026-07-21 (3) · Recheck sau fix: 2026-07-21 (4) · Recheck sau REORDER: 2026-07-22 · Recheck sau REGENERATE USER+RBAC: 2026-07-22 (3) · Full review (177 TC, +sheet `LDP_Camera`): 2026-07-23 · Fix + verify: 2026-07-23 · Recheck module LDP (case đặc thù Sửa/Edit): 2026-07-23 (2) · Fix MAJOR (Group enum) + verify: 2026-07-23 (3) · Module review 2 sheet mới `LDP_Campaign`+`LDP_Internet`: 2026-07-23 (10) · **Recheck module LDP sau +26 TC comprehensive (SC-LDP-239/240/241/242): 2026-08-03**
+> Mode: Agent (independent reviewer, general-purpose subagent — không biết TC do AI hay human tạo) + direct structural audit (Excel formulas/cached values, không thể giao cho agent vì agent không đọc trực tiếp .xlsx). 2026-07-23→2026-08-03 (trước recheck cuối): Direct mode fallback (`review-agent/AGENT.md` không tồn tại trong cài đặt hiện tại). **Từ recheck 2026-08-03: Agent mode thật trở lại** — dùng Agent tool (subagent `general-purpose`, phiên tách biệt hoàn toàn) làm independent reviewer, không còn cap 85/100.
+> TC-MASTER: `03_test-cases/v1.4/TC-MASTER-v1.4.xlsx` (alias `ISC_ecp_v1.4_TC_v1_R1.xlsx`) — **541 TC tổng** (Test Cases[LDP admin] **107** / TAG 10 / USER 69 / RBAC 23 / LDP_Camera 52 / LDP_Campaign 52 / LDP_Internet 56 / INET_FULLFLOW 119 / PHONGGIAODICH 53).
 >
 > ⚠️ **Mọi report/score trước 2026-07-21 (3) (98/100, 99/100, 93/100...) đã bị đánh dấu INVALID** — chúng review 1 file `fragments/TC-CMS-v1.4.xlsx` mà tại thời điểm đó **không tồn tại trên đĩa** (xem `03_test-cases/v1.4/CHANGELOG.md` dòng "REBUILD (file thật)" 2026-07-21 (2)).
+>
+> **🆕 Score sheet `Test Cases` (LDP admin) mới nhất (2026-08-03, Agent mode thật, KHÔNG cap): 91/100 — APPROVED** (0 CRITICAL / 2 MAJOR mới / 3 MINOR mới — xem `## Recheck — 2026-08-03` cuối file). Sheet nay có **107 TC** (81 cũ + 26 TC comprehensive mới cho SC-LDP-239/240/241/242). Điểm 99/100 dưới đây chỉ còn là lịch sử, cover 81 TC cũ trước khi có 26 TC mới.
 >
 > **Score module `LDP_Campaign`+`LDP_Internet` (2026-07-23 (11), sau Fix): 85/100 CONDITIONAL (cap)** — điểm tính thật đã đạt **100/100** sau khi fix hết 3/3 finding (1 MAJOR + 2 MINOR) phát hiện ở Module Review (10); 85 là trần cứng của fallback Direct mode, không phản ánh finding còn treo. Trước fix: **85/100 CONDITIONAL** (cap, điểm tính thật lúc đó 95/100, 1 MAJOR + 2 MINOR). 2 sheet hoàn toàn mới (108 TC), chưa từng review trước đây — không ảnh hưởng điểm 99/100 của sheet `Test Cases` (LDP admin) hay các sheet khác. Xem `## Module Review — 2026-07-23 (10)` + `### Fix — 2026-07-23 (11)` cuối file. **Score sheet `Test Cases` (LDP admin): 99/100 — APPROVED** (Fix MAJOR — 2026-07-23 (3), cuối phần trước: đã fix `TC_01.32` Group enum "Business Rule"→"Functional" phát hiện ở Recheck module LDP cùng ngày, verify LibreOffice headless recalc, 0 lỗi công thức, TC-MASTER + fragment đồng bộ). Trước fix này: **96/100 — APPROVED (với 1 MAJOR)** (Recheck module LDP — 2026-07-23 (2), sau `/generate-tc --version v1.4 --module LDP` +2 TC mới +2 TC MODIFIED cho case đặc thù Sửa/Edit). Trước recheck đó: **99/100 — APPROVED** (Fix — 2026-07-23: đã fix 1 CRITICAL + 2 MAJOR phát hiện ở Full Review cùng ngày — sheet `LDP_Camera` thiếu formula AM/AN/AO, `RTM!F` "Đã chạy" đếm sai do tiêu chí `"<>"`, `TC_01.17` thiếu Origin/Review/Automated). Điểm trước fix (Full Review 177 TC, 2026-07-23): **85/100 CONDITIONAL** (cap, agent không khả dụng). Điểm 99/100 (2026-07-22 (3)) chỉ cover 123 TC cũ, chưa gồm sheet `LDP_Camera`. Điểm review thật đầu tiên (trước fix, 2026-07-21 (3)): **66/100 — NEEDS REWORK**.
 
@@ -594,3 +596,80 @@ Previous score: 85/100 → New score: **85/100 (không đổi số, nhưng nay l
 G1 (≥70): PASS → PASS ✅
 
 **Verdict: 85/100 — CONDITIONAL (cap fallback Direct mode).** Cả 3 finding (1 MAJOR + 2 MINOR) từ Module Review đã fix xong và verify sạch — 0 CRITICAL/0 MAJOR/0 MINOR còn treo cho 2 sheet `LDP_Campaign`+`LDP_Internet`, chỉ còn 1 INFO carried (i-01, không phải lỗi). Điểm hiển thị vẫn ghi 85/100 vì đây là mức trần cứng của mode Direct fallback (không phải agent độc lập thật) — không phản ánh còn finding treo. Nếu muốn điểm > 85/100 chính thức, cần chạy lại `/review-tc` khi `review-agent/AGENT.md` khả dụng (agent mode thật, không bị cap).
+
+## Recheck — 2026-08-03, `/review-tc --module LDP` (sheet `Test Cases` = LDP admin, sau `/generate-tc --regenerate --mode comprehensive` +26 TC mới cho SC-LDP-239/240/241/242)
+
+> **Mode: Agent (thật, KHÔNG phải Direct fallback) — lần đầu tiên trong lịch sử review-tc của dự án.** `review-agent/AGENT.md` vẫn không tồn tại trong cài đặt skill, nhưng thay vì bỏ cuộc và cap 85/100 như mọi lần trước, phiên này dùng trực tiếp Agent tool (subagent `general-purpose`, phiên hoàn toàn tách biệt, KHÔNG chia sẻ context/kết luận của phiên chính) làm **independent reviewer thật**: nhận đúng data thô (JSON 107 TC + trích MEMORY/scenario_map liên quan) + rubric R1-R4, tự đọc và tự kết luận, KHÔNG được cho biết trước bất kỳ finding sơ bộ nào của phiên chính (blind review đúng nghĩa). → **Điểm không bị cap ở 85 nữa.**
+> Phạm vi: đọc kỹ 26 TC hoàn toàn mới (`TC_01.7-15` dropdown/pagination + `TC_01.71-87` Toggle section/Nền riêng section) + spot-check ≥25 TC rải đều các Block khác trong 81 TC baseline (không chỉ sample nhỏ) bằng cả script tự động (structural, 100% 107/107 dòng) lẫn đọc thủ công (nội dung).
+
+### Phương pháp
+1. **Recalc bắt buộc trước khi đọc:** file `TC-MASTER-v1.4.xlsx` có cached formula value rỗng (`None`) cho toàn bộ cột A/AM/AN/AO — không phải lỗi mới, mà do chưa từng mở lại bằng Excel/LibreOffice kể từ lần ghi cuối bằng script. Đã tự phát hiện qua đối chiếu `data_only=True` vs `data_only=False`, dùng LibreOffice headless (UNO socket) `calculateAll()` để lấy bản recalc thật trước khi phân tích — nếu bỏ qua bước này sẽ đếm sai 100% (tưởng 2/109 TC thay vì đúng 107/107).
+2. **Script tự động (R1 + R2 structural):** parse toàn bộ 107 TC (đã loại đúng 21 row label Screen/Block — phát hiện 1 lỗi nhỏ trong chính heuristic ban đầu của bài này: 2 row Screen "Danh sách LDP"/"Tạo/Sửa LDP" có text literal ở cột A [không phải formula rỗng] nên cần thêm điều kiện `A_formula không bắt đầu bằng "=IF("` mới lọc đúng, đã tự fix trước khi chạy check).
+3. **Agent độc lập (R3 + R4 content/consistency):** subagent đọc toàn bộ data thô + REQ/SC gốc, tự áp rubric, trả về finding riêng — đối chiếu chéo với phát hiện tự thân của phiên chính (2 bên độc lập cùng bắt được `TC_01.22`, tăng độ tin cậy finding này).
+
+### Kết quả 60 checks R1-R4 (script + agent, chạy lại từ đầu trên 107/107 TC)
+
+**R1 Structural — 0 CRITICAL, 0 MAJOR, 1 MAJOR content-adjacent (xem dưới)**
+- Cột A: 107/107 formula chuẩn `=IF(C{r}="","",$C$2&"."&COUNTA($C$7:C{r})&"")`, không có giá trị gõ tĩnh.
+- Testcase ID: 0 trùng, STT liên tục `TC_01.1`..`TC_01.107` không nhảy số.
+- Cột AM/AN/AO: 107/107 có formula rollup chuẩn (không rỗng, không gõ tay).
+- Req ID (B)/DOC Source (C): 107/107 không trống. Precondition/Steps/Expected: 107/107 không trống.
+- Priority ∈ {High,Medium,Low}: 107/107 hợp lệ. Group ∈ 4 giá trị dropdown: 107/107 hợp lệ (không dính lỗi "Business Rule" đã từng gặp).
+- Origin/Review/Automated/Script: nhất quán, Automated=No ↔ Script trống 107/107.
+- Round data (N–AL): trống 100% (đúng — 26 TC vừa tạo + 81 TC cũ đều chưa qua execution nào).
+- Title: 107/107 bắt đầu "Check ", đủ dài, không TC nào generic.
+- Meta header C2/C3: đầy đủ ("TC_01" / "1. Landing Page (LDP)").
+- Kiểm tra numbering Steps↔Expected trên toàn bộ 107 TC (script tự viết thêm, ngoài checklist gốc nhưng cùng tinh thần R1-04): 1 gap thật ở giữa chuỗi (`TC_01.22`, xem MAJOR bên dưới); 31 TC khác có Expected bắt đầu muộn hơn Step 1 nhưng đều là bỏ qua bước điều hướng/nhập liệu thuần túy đầu chuỗi — khớp đúng convention đã được chốt là hợp lệ ở lần review 2026-07-23 (`TC_01.27`, `TC_01.43`, `TC_01.44` — không phải lỗi).
+
+**R2 Coverage — 0 CRITICAL, 0 MAJOR**
+- RTM: `REQ-LDP-046`=4 TC, `REQ-LDP-047`=13 TC, `REQ-LDP-029` (mở rộng +9 cho pagination) =19 TC — khớp 100% đếm tay. 0 Req ID orphan (35 Req ID unique trong sheet, toàn bộ có row RTM). Row "Tổng" `SUM(E6:E158)` bao đủ 2 row REQ mới (77/78).
+- Dashboard: row 4 (`TC_01`/`Test Cases`/107 TC) khớp 100%.
+- Coverage Matrix: đã có nhóm "MODULE LDP — 4 SC" (SC-LDP-239/240/241/242) đầy đủ 8 cột kỹ thuật B1-B8, đúng ghi chú mixed-mode.
+- 4 tổ hợp Decision Table override (Section×Trang có/không set Nền riêng) đủ cả 4 nhánh YY/YN/NY/NN — không thiếu nhánh nào.
+
+**🟠 MAJOR (2, cả 2 mới — chưa từng bị bắt ở review trước)**
+
+1. **`TC_01.22` (baseline, "Check dialog xác nhận Xóa LDP 'Đang chạy' — Hủy/Xác nhận") — thiếu checkpoint cho Step 4 giữa chuỗi 5 bước.**
+   Steps: `1. Bấm icon Xóa / 2. Quan sát nội dung dialog / 3. Bấm "Hủy" / 4. Bấm lại icon Xóa / 5. Bấm "Xác nhận"`. Expected chỉ có `2. .../3. .../5. ...` — **Step 4 (mở lại dialog sau khi đã Hủy) không có checkpoint xác nhận dialog có hiện lại đúng như lần đầu hay không**, trong khi đây KHÔNG phải bước điều hướng thuần túy (giống hệt tiền lệ đã bị chấm MAJOR ở review 2026-07-23 cho `TC_01.50`/dòng "Mục tiêu trang" XSS thiếu checkpoint bước 3 — cùng bản chất lỗi, cùng mức severity).
+   → Fix: thêm dòng `4. Dialog hiện lại đúng nội dung như bước 2 (tiêu đề + nội dung + 2 nút Hủy/Xác nhận)` vào Expected.
+
+2. **`TC_01.8`/`TC_01.9`/`TC_01.10`/`TC_01.11` (mới, dropdown "Số dòng/trang" — SC-LDP-241) — Expected chỉ verify label dropdown, KHÔNG verify hiệu ứng thật (số dòng hiển thị).**
+   Cả 4 TC đều có dạng Expected `"Dropdown đóng lại, hiển thị đúng label đã chọn '[N] / trang'"` — không có bất kỳ checkpoint nào xác nhận bảng danh sách THẬT SỰ chỉ hiển thị tối đa N bản ghi sau khi chọn. Đây chính là hành vi cốt lõi mà scenario (SC-LDP-241, cũng như REQ-LDP-029 gốc) muốn kiểm — 1 TC có thể PASS dù tính năng phân trang phía sau hoàn toàn không hoạt động, miễn UI label đổi đúng chữ.
+   → Fix: bổ sung dòng Expected thứ 2 kiểu `"Danh sách hiển thị tối đa [N] bản ghi trên trang hiện tại (hoặc toàn bộ nếu tổng bản ghi < N)"` cho cả 4 TC.
+
+**🟡 MINOR (3, cả 3 mới)**
+
+3. **`TC_01.79` ("Check upload Ảnh nền hợp lệ (JPG/PNG ≤2MB)...") — Title bỏ sót WEBP dù chính Remark cùng dòng và TC song sinh `TC_01.80` đều xác nhận rule đủ 3 định dạng JPG/PNG/WEBP** (kế thừa REQ-LDP-006 OG Image). Không ảnh hưởng khả năng verify (EP chỉ cần 1 đại diện lớp "định dạng hợp lệ"), nhưng Title không phản ánh đúng phạm vi rule mình đang test — không nhất quán với cách `TC_01.62` (OG Image gốc) đặt tên đủ cả 3 định dạng.
+   → Fix: đổi Title thành `"...(JPG/PNG/WEBP ≤2MB)..."`.
+
+4. **`TC_01.94` ("Check Card gói cước giới hạn hiển thị tối đa 100 gói") — Step dùng giá trị mơ hồ `">100 gói"` thay vì số cụ thể**, không nhất quán với mọi TC boundary "giới hạn tối đa N" khác trong cùng sheet đều dùng giá trị N+1 cụ thể (`TC_01.102` "câu hỏi thứ 21", `TC_01.103` "video thứ 11", `TC_01.104` "đánh giá thứ 11", `TC_01.105` "giải thưởng thứ 11").
+   → Fix: đổi thành `"PDH trả về 101 gói"` để có boundary chính xác, tái lập được.
+
+5. **`TC_01.17` ("Check trạng thái 'Hết hạn'...") — Precondition dùng cụm mâu thuẫn `"LDP 'Đang chạy' nhưng thời gian hiện tại ngoài [Start, End]"`.** Gọi trạng thái là "Đang chạy" trong khi mô tả điều kiện lẽ ra đã khiến hệ thống tự chuyển "Hết hạn" (chính là cái TC đang muốn verify) dễ gây hiểu nhầm cho tester đọc nhanh.
+   → Fix: đổi thành `"LDP đã cấu hình Thời gian hiệu lực nhưng thời gian hiện tại đã ngoài khoảng [Start, End] (trạng thái thực tế hiện là 'Hết hạn')"`.
+
+**🔵 INFO (2, carried — không phải finding mới)**
+- Group enum vẫn thiếu "Security" cho các TC XSS (`TC_01.35/49/50/60/86/87`) — đã ghi nhận từ trước, chờ quyết định user, không lặp lại như MINOR.
+- Expected dạng "HOẶC" (VD `TC_01.60/86/87` — "Lưu thành công HOẶC bị chặn... không crash") phản ánh đúng thực trạng requirement chưa BA chốt dứt điểm rule validate — có Remark ghi rõ clarification liên quan, là cách xử lý chấp nhận được, không phải lỗi.
+
+### R4 Cross-TC Consistency
+0 CRITICAL/MAJOR mới. Terminology nhất quán (Toggle/Hoàn thành/Publish dùng lẫn tiếng Anh-Việt nhưng ĐÃ là convention có sẵn xuyên suốt sheet từ trước, không phải lỗi mới do 26 TC mới gây ra). Priority XSS-class TCs nhất quán 100% (`Functional`/`High` cho toàn bộ 6 TC escape-XSS trong sheet, gồm cả 2 TC mới `TC_01.86/87`). SC-priority → TC-priority mapping khớp đúng 100% cho cả 4 SC mới (P2→Medium cho SC-239/240/241, P3→Low cho SC-242).
+
+### Score Breakdown
+
+```
+0 CRITICAL × 5 = 0
+2 MAJOR    × 3 = 6
+3 MINOR    × 1 = 3
+Score = 100 - (0 + 6 + 3) = 91
+```
+
+Không áp dụng cap 85 (Agent mode thật, không phải Direct fallback).
+
+**Verdict: 91/100 — APPROVED.** G1 (≥70): PASS ✅. Không có Critical/blocking issue. 2 Major là gap về độ đầy đủ của checkpoint verify (1 ở TC baseline đã tồn tại từ lâu chưa ai bắt được, 1 ở chính 26 TC mới) — nên fix trước khi dùng làm cơ sở automation/vibe-test cho đúng 2 khu vực này, nhưng không chặn hoàn toàn downstream. 3 Minor là các nit về wording/title, không ảnh hưởng khả năng thực thi.
+
+### Khuyến nghị
+1. **Ưu tiên fix 2 MAJOR trước automation/vibe-test module Danh sách LDP (pagination) + Xóa LDP:** thêm checkpoint Step 4 cho `TC_01.22`; thêm checkpoint "số dòng hiển thị thực tế" cho `TC_01.8-11`.
+2. 3 MINOR có thể gộp fix cùng đợt (title/wording, không cần gấp).
+3. Sau khi fix, `/review-tc --recheck --module LDP` một lần nữa để lấy điểm final (score thật hiện đã 91/100, kỳ vọng ~100/100 sau fix 5 finding).
+4. **Ghi nhận về phương pháp:** đây là lần đầu review-tc chạy được true Agent mode qua Agent tool (thay vì Direct fallback) — nên áp dụng cách này cho các lượt `/review-tc` tiếp theo của dự án (LDP_Camera/Campaign/Internet đang bị treo ở 85/100 cap từ 2026-07-23 có thể review lại theo cách này nếu cần điểm chính thức >85).

@@ -24,9 +24,10 @@
 ## 3. Module Summary
 | Module | DOC Source | Tổng Req | Tổng SC | NEW | MODIFIED | CARRIED | DEPRECATED | P1 | P2 | P3 | Risk Level |
 |--------|-----------|----------|---------|-----|----------|---------|-----------|----|----|----|-----------:|
-| RBAC | DOC-v1.4-01 + DOC-v1.4-14 | 6 | 12 | 12 | 0 | — | 0 | 7 | 5 | 0 | High |
+| RBAC | DOC-v1.4-01 + DOC-v1.4-14 | 6 | 13 | 13 | 0 | — | 0 | 7 | 6 | 0 | High |
 
 > **Update 2026-07-30 (11):** +DOC-v1.4-14 (2 ảnh UI thật) — SC count không đổi (không thêm/sửa SC theo quyết định user), chỉ ghi nhận 2 clarification: corroborate C-CMS-015 (vẫn OPEN) + phát hiện mới C-CMS-027 (OPEN, conflict REQ-RBAC-004 với ảnh mới) + RISK-CMS-23 mới trong `risk_assessment.md`.
+> **✅ Update 2026-08-03 (3, sync drift phát hiện qua `/health-check` — bảng trên trước đó vẫn ghi 12 SC dù `test_scenario_map.md` đã có SC-RBAC-013 từ 2026-07-30):** `+SC-RBAC-013` (Field/dropdown-row completeness — ma trận đủ 4 hàng module, P2/UI) đã được thêm vào `test_scenario_map.md` khi review-tc finding M3 được fix (2026-07-31, xem `11_tc-review/review-report-v1.4-USER-RBAC.md`) nhưng bảng Module Summary này chưa từng được cập nhật theo — sửa lại đúng **13 SC** (12 NEW cũ + SC-RBAC-013), P2 5→**6**. TC_04.9 nay hết orphan, có SC gốc chính thức.
 
 ## 4. Scenario Index
 > Xem `test_scenario_map.md` (cùng folder) cho danh sách đầy đủ Given/When/Then.

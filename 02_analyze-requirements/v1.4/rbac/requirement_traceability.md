@@ -14,7 +14,7 @@
 | REQ-RBAC-002 | — | §III.4.b BR01 | SC-RBAC-002 | — |
 | REQ-RBAC-003 | — | §III.4.b BR02 | SC-RBAC-003, SC-RBAC-004, SC-RBAC-005 | — |
 | REQ-RBAC-004 | — | §III.4.b BR03 | SC-RBAC-006, SC-RBAC-007 | C-CMS-027 (OPEN — conflict ảnh UI mới, giữ REQ như cũ) |
-| REQ-RBAC-005 | — | §III.4.c (Ma trận mặc định) + DOC-v1.4-04 + DOC-v1.4-14 | SC-RBAC-008, SC-RBAC-009, SC-RBAC-010, SC-RBAC-011 | C-CMS-002, C-CMS-013, C-CMS-015 |
+| REQ-RBAC-005 | — | §III.4.c (Ma trận mặc định) + DOC-v1.4-04 + DOC-v1.4-14 | SC-RBAC-008, SC-RBAC-009, SC-RBAC-010, SC-RBAC-011, SC-RBAC-013 | C-CMS-002, C-CMS-013, C-CMS-015 |
 | REQ-RBAC-006 | — | §III.4 Pre-condition | SC-RBAC-012 | — |
 
 
@@ -22,9 +22,9 @@
 
 
 ## 2. Coverage Summary
-- **Scenario có REQ + DOC source:** 12/12 (100%).
+- **Scenario có REQ + DOC source:** 13/13 (100%).
 - **REQ có ≥1 scenario:** 6/6 (100%).
-- Mốc cập nhật chính: 2026-07-21 tách 4 SC vi phạm 1-SC-1-Objective (8→12 SC, xem `../MEMORY.md §10`); 2026-07-22 (2) merge Screen "CMS Sidebar & Actions"+"API Backend Lớp 2" → 1 Screen Double-Gate 2 Block (xem `../MEMORY.md §11`); **2026-07-30 (11) +DOC-v1.4-14 (2 ảnh UI thật) → corroborate thêm C-CMS-015 (vẫn OPEN) + phát hiện C-CMS-027 mới (OPEN — Admin CMS conflict với REQ-RBAC-004, giữ REQ như cũ theo quyết định user).** SC count không đổi (12 SC).
+- Mốc cập nhật chính: 2026-07-21 tách 4 SC vi phạm 1-SC-1-Objective (8→12 SC, xem `../MEMORY.md §10`); 2026-07-22 (2) merge Screen "CMS Sidebar & Actions"+"API Backend Lớp 2" → 1 Screen Double-Gate 2 Block (xem `../MEMORY.md §11`); **2026-07-30 (11) +DOC-v1.4-14 (2 ảnh UI thật) → corroborate thêm C-CMS-015 (vẫn OPEN) + phát hiện C-CMS-027 mới (OPEN — Admin CMS conflict với REQ-RBAC-004, giữ REQ như cũ theo quyết định user).** SC count không đổi lúc đó (12 SC). **✅ 2026-07-31 +SC-RBAC-013** (Field/dropdown-row completeness, fix review-tc finding M3, để TC_04.9 hết orphan) → 12→**13 SC**, REQ-RBAC-005 nay có 5 scenario. **⚠️ Drift phát hiện + fix 2026-08-03 (`/health-check`):** dòng Coverage Summary này và `MEMORY.md §3` vẫn ghi 12 SC dù `test_scenario_map.md` đã có SC-RBAC-013 từ 2026-07-31 — đã sync lại.
 
 ## 3. Clarifications — Source Quote (ambiguous text)
 

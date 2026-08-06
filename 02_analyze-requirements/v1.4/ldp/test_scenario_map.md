@@ -3,8 +3,10 @@
 > Tách từ `test_scenario_map.md` (v1.4 root, CMS gộp 4 module) — 2026-07-30, theo yêu cầu user tách CMS thành các folder module riêng (LDP/TAG/USER/RBAC), đối xứng với `phonggiaodich/`. Lịch sử phân tích đầy đủ trước khi tách: xem `../MEMORY.md` (bản CMS gộp cũ, giữ lại làm index).
 
 ## Tổng quan
-- Tổng số scenarios: 238 (NEW: 237, MODIFIED: 1 [SC-LDP-024], CARRIED: 0). Chi tiết lịch sử tăng trưởng qua từng đợt cập nhật: xem `../MEMORY.md` §Module Summary + §3 Module Summary (LDP row).
-- Phân bổ priority: P1: 114 | P2: 107 | P3: 17
+- Tổng số scenarios: 242 (NEW: 241, MODIFIED: 1 [SC-LDP-024], CARRIED: 0). Chi tiết lịch sử tăng trưởng qua từng đợt cập nhật: xem `../MEMORY.md` §Module Summary + §3 Module Summary (LDP row).
+- Phân bổ priority: P1: 114 | P2: 110 | P3: 18
+- **✅ Update 2026-08-03 (`/analyze-requirements --update`, DOC-v1.4-16):** +3 SC mới (SC-LDP-240/241/242) từ URD mới quan sát demo HTML qua Playwright — 1 gap hoàn toàn mới (Nền riêng theo Section, SC-LDP-240) + 2 gap Dropdown/Button completeness ở màn Danh sách LDP (SC-LDP-241/242). Phần còn lại của tài liệu (§4-9 field-level 3 template + §10 màn Danh sách) chủ yếu CORROBORATE mạnh cho Block Definitions đã có — xem ghi chú "Corroborated (DOC-v1.4-16)" rải rác trong các Block bên dưới. Chi tiết đầy đủ: `../ldp/MEMORY.md` §4.1 REQ-LDP-047 + §6 cập nhật C-CMS-016/017.
+- **✅ Update 2026-08-03 (2, `/health-check` run #4 fix drift):** dòng tổng ở trên trước đây ghi 241/P2:109 — thiếu 1 đơn vị vì SC-LDP-239 (P2, thêm ở đợt 2026-07-31 DOC-v1.4-15) chưa từng được cộng vào. Đã sửa lại đúng 242/P2:110, khớp `requirement_traceability.md` + đếm trực tiếp ID range SC-LDP-001..242 (0 gap/trùng).
 
 ## Block Definitions (Screen → Block → Fields/Rules)
 
@@ -55,7 +57,7 @@
 
 **Source Location:** `DOC-v1.4-03 danh sach LDP.png`
 
-**Analyst Note:** Gap PRD hoàn toàn (PRD text chỉ nói "hiển thị list danh sách LDP"), completeness cột phát hiện qua ảnh UI thật — cùng root-cause class với BUG-004 (thiếu cột "Loại gói" ở PROMO v1.3), nên chốt luôn thành 1 Block riêng để review-tc không bỏ sót cột.
+**Analyst Note:** Gap PRD hoàn toàn (PRD text chỉ nói "hiển thị list danh sách LDP"), completeness cột phát hiện qua ảnh UI thật — cùng root-cause class với BUG-004 (thiếu cột "Loại gói" ở PROMO v1.3), nên chốt luôn thành 1 Block riêng để review-tc không bỏ sót cột. **✅ Corroborated (DOC-v1.4-16, 2026-08-03):** URD mới (quan sát demo qua Playwright) liệt kê ĐÚNG 8 cột cùng tên/thứ tự "TÊN TRANG (CAMPAIGN)/TEMPLATE/URL/THỜI GIAN HIỆU LỰC/LẦN SỬA CUỐI/TRẠNG THÁI/HIỂN THỊ/THAO TÁC" — nguồn độc lập thứ 2 (khác `danh sach LDP.png` DOC-v1.4-03), củng cố hoàn toàn completeness cột. Không đổi SC-LDP-060.
 
 **Scenarios liên quan:** SC-LDP-060
 
@@ -72,7 +74,7 @@
 
 **Source Location:** `DOC-v1.4-03 danh sach LDP.png`
 
-**Analyst Note:** 3 control độc lập trên cùng thanh filter/search — mỗi cái có thể pass/fail riêng. **Update 2026-07-22 (3):** dropdown "Tất cả template" (#1) trước đây chỉ có SC test hành vi filter (SC-LDP-061) — bổ sung SC-LDP-075 verify bản thân dropdown hiển thị đủ/đúng danh sách giá trị (option-list completeness, gap phát hiện theo tiền lệ BUG-004 nhưng ở cấp dropdown thay vì cột bảng — xem rule mới ở `analyze-requirements/references/init.md`). **⚠️ Reverted 2026-07-23:** đã thử sửa 6→7 mục (thêm "Custom HTML") dựa trên design prototype `DOC-v1.4-04` (2026-07-22 (6)) nhưng user phát hiện chính design system đang có nhiều chỗ chưa cập nhật đúng (độ tin cậy thấp hơn ban đầu đánh giá) — **revert về nguyên trạng 6 mục**, không dùng design prototype làm căn cứ sửa expected result cho tới khi có nguồn đáng tin cậy hơn (BA xác nhận trực tiếp hoặc UI thật trên STG). Xem `C-CMS-016` (REVERTED) trong `MEMORY.md §6`.
+**Analyst Note:** 3 control độc lập trên cùng thanh filter/search — mỗi cái có thể pass/fail riêng. **Update 2026-07-22 (3):** dropdown "Tất cả template" (#1) trước đây chỉ có SC test hành vi filter (SC-LDP-061) — bổ sung SC-LDP-075 verify bản thân dropdown hiển thị đủ/đúng danh sách giá trị (option-list completeness, gap phát hiện theo tiền lệ BUG-004 nhưng ở cấp dropdown thay vì cột bảng — xem rule mới ở `analyze-requirements/references/init.md`). **⚠️ Reverted 2026-07-23:** đã thử sửa 6→7 mục (thêm "Custom HTML") dựa trên design prototype `DOC-v1.4-04` (2026-07-22 (6)) nhưng user phát hiện chính design system đang có nhiều chỗ chưa cập nhật đúng (độ tin cậy thấp hơn ban đầu đánh giá) — **revert về nguyên trạng 6 mục**, không dùng design prototype làm căn cứ sửa expected result cho tới khi có nguồn đáng tin cậy hơn (BA xác nhận trực tiếp hoặc UI thật trên STG). Xem `C-CMS-016` (REVERTED) trong `MEMORY.md §6`. **⚠️ Bổ sung bằng chứng 2026-08-03 (DOC-v1.4-16), KHÔNG tự sửa SC-LDP-075:** URD mới (quan sát demo qua Playwright, độc lập với DOC-v1.4-04) liệt kê nguyên văn "Các lựa chọn: Tất cả template, LDP Internet, LDP SA, LDP Camera AI, LDP Campaign Wi-Fi 7, LDP Thu Lead, Custom HTML" — TRÙNG với 7 mục design prototype đã bị revert. Đây vẫn là 1 quan sát khác của CÙNG demo HTML gốc (không phải STG/BA), nên theo đúng nguyên tắc đã chốt 2026-07-23 KHÔNG đủ điều kiện tự sửa SC-LDP-075 — nhưng đủ mạnh để cần BA/QC xác nhận sớm. Đã cập nhật `C-CMS-016` với bằng chứng mới, giữ nguyên status hiện có (giữ 6 mục) — xem `MEMORY.md §6`.
 
 **Scenarios liên quan:** SC-LDP-061, SC-LDP-062, SC-LDP-063, SC-LDP-075
 
@@ -80,8 +82,8 @@
 
 | # | Field/Cột/Action | Rule ngắn |
 |---|-------------------|-----------|
-| 1 | Dropdown "10 / trang" | Đổi số dòng hiển thị/trang |
-| 2 | Nút prev/next | Chuyển trang |
+| 1 | Dropdown "10 / trang" | Đổi số dòng hiển thị/trang — 4 giá trị: 5/10/20/50 |
+| 2 | Nút prev/next | Chuyển trang; disable khi chỉ có 1 trang (không có trang trước/sau) |
 | 3 | Label "Hiển thị X–Y / Z landing page" | Cập nhật đúng theo trang/số dòng hiện tại |
 
 **Source Quote:**
@@ -89,7 +91,9 @@
 
 **Source Location:** `DOC-v1.4-03 danh sach LDP.png`
 
-**Scenarios liên quan:** SC-LDP-064
+**✅ Corroborated + bổ sung field mới (DOC-v1.4-16, 2026-08-03):** URD mới liệt kê rõ dropdown "Số dòng/trang" có đúng **4 giá trị: 5/10/20/50** (`10 / trang` mặc định) + xác nhận minh thị "Previous và Next bị vô hiệu hóa khi chỉ có một trang". SC-LDP-064 hiện có chỉ test hành vi đổi trang chung chung (Given giả định "nhiều bản ghi hơn 1 trang"), CHƯA từng verify (a) bản thân dropdown liệt kê đủ 4 giá trị (cùng lớp gap Dropdown/Enum option-list completeness đã áp dụng cho SC-LDP-075) và (b) trạng thái disable của Previous/Next khi chỉ có ĐÚNG 1 trang (Given ngược lại, cần data set khác) — 2 gap NEW độc lập với SC-LDP-064 (pass/fail không phụ thuộc nhau) → **+SC-LDP-241 (dropdown completeness) + SC-LDP-242 (disable state khi 1 trang)**.
+
+**Scenarios liên quan:** SC-LDP-064, SC-LDP-241, SC-LDP-242
 
 ##### Block: Trạng thái & Toggle hoạt động
 
@@ -103,7 +107,9 @@
 **Source Quote:**
 > "BR11 Cấu trúc 4 trạng thái hoạt động của Landing Page: ... Đang chạy ... Hết hạn ... Nháp ... Tạm ẩn ... Hành vi bật lại ... Tự động hết hạn ..." (full quote xem SC-LDP-023..028 Source Detail phía dưới)
 
-**Source Location:** `DOC-v1.4-01 §III.1.b BR11, page 7` + `DOC-v1.4-03 danh sach LDP.png` (cột HIỂN THỊ "—") + `DOC-v1.4-05 Screenshot From 2026-07-23 08-33-13.png/08-34-33.png` (nguyên văn dialog tắt Toggle + toast — enrichment 2026-07-23 (2), không đổi ý nghĩa SC)
+**Source Location:** `DOC-v1.4-01 §III.1.b BR11, page 7` + `DOC-v1.4-03 danh sach LDP.png` (cột HIỂN THỊ "—") + `DOC-v1.4-05 Screenshot From 2026-07-23 08-33-13.png/08-34-33.png` (nguyên văn dialog tắt Toggle + toast — enrichment 2026-07-23 (2), không đổi ý nghĩa SC) + `DOC-v1.4-16 §10.1/10.5/10.6` (nguồn thứ 3 độc lập, corroborate 2026-08-03, xem note dưới)
+
+**✅ Corroborated (DOC-v1.4-16, 2026-08-03):** Nguồn thứ 3 độc lập (URD quan sát demo qua Playwright) khớp verbatim với nội dung đã ghi cho SC-LDP-023: tiêu đề dialog "Tắt Landing Page?" + nội dung "Trang '[Tên trang]' sẽ bị tạm ẩn. Bạn có thể bật lại bất kỳ lúc nào." + nút Hủy/Xác nhận. Cũng xác nhận rõ "Landing Page Hết hạn và Nháp hiển thị dấu '—' tại cột HIỂN THỊ; demo không cung cấp switch cho các bản ghi này" — khớp đúng SC-LDP-024/025. Không đổi SC nào, chỉ củng cố độ tin cậy.
 
 **Scenarios liên quan:** SC-LDP-023, SC-LDP-024, SC-LDP-025, SC-LDP-026, SC-LDP-027, SC-LDP-028
 
@@ -117,7 +123,9 @@
 **Source Quote:**
 > Dialog xóa (user confirm chat 2026-07-20 (3)): "Xóa Landing Page?" / "Trang '[Tên trang]' sẽ bị xóa vĩnh viễn. Hành động này không thể hoàn tác." / nút Hủy + Xác nhận, áp dụng mọi trạng thái.
 
-**Source Location:** `DOC-v1.4-03 danh sach LDP.png + user confirm chat 2026-07-20 (3)`
+**Source Location:** `DOC-v1.4-03 danh sach LDP.png + user confirm chat 2026-07-20 (3)` + `DOC-v1.4-16 §10.4/10.6` (nguồn thứ 2 độc lập, corroborate 2026-08-03)
+
+**✅ Corroborated (DOC-v1.4-16, 2026-08-03):** URD mới khớp verbatim 100% với dialog xóa đã ghi: tiêu đề "Xóa Landing Page?" + nội dung "Trang 'Khuyến mãi Internet Tháng 5' sẽ bị xóa vĩnh viễn. Hành động này không thể hoàn tác." (cùng dùng tên bản ghi mẫu "Khuyến mãi Internet Tháng 5" như test_data_catalog.md) + nút Hủy/Xác nhận. Cũng xác nhận minh thị "Demo quan sát được chỉ có hai action trên từng dòng là Sửa và Xóa. Không quan sát thấy action Xem trước, Nhân bản hoặc Xuất bản trực tiếp" — củng cố phạm vi 2 action đã giả định đúng ở REQ-LDP-029. Không đổi SC nào.
 
 **Scenarios liên quan:** SC-LDP-065, SC-LDP-066, SC-LDP-067, SC-LDP-068
 
@@ -230,7 +238,26 @@
 
 **Source Location #2:** `DOC-v1.4-01 §III.1.b BR06, page 6`
 
+**✅ Corroborated (DOC-v1.4-16, 2026-08-03):** §4 STT6 URD mới xác nhận field "Màu nền toàn trang (color picker và mã màu)" tồn tại đúng ở khu vực "Thông tin trang" dùng chung mọi template — khớp BR07. Không đổi SC. **⚠️ Xem thêm Block mới ngay dưới "Cấu trúc Template có sẵn"** — URD mới phát hiện field HOÀN TOÀN KHÁC: mỗi SECTION riêng lẻ (không phải toàn trang) cũng có "Nền section" (Màu nền + Ảnh nền) riêng, độc lập với BR07.
+
 **Scenarios liên quan:** SC-LDP-016, SC-LDP-017, SC-LDP-018, SC-LDP-019
+
+##### Block: Cấu hình Nền riêng theo Section (NEW 2026-08-03, gap chủ động qua URD mới DOC-v1.4-16)
+
+| # | Field/Cột/Action | Rule ngắn |
+|---|-------------------|-----------|
+| 1 | Màu nền (per-section) | Color picker/Text, áp dụng riêng cho 1 section |
+| 2 | Ảnh nền (per-section) | Upload, áp dụng riêng cho 1 section |
+| 3 | Độc lập với Màu nền toàn trang (BR07) | 2 cơ chế riêng biệt, không xung đột/ghi đè nhau |
+
+**Source Quote:** không có trong PRD.
+> (gap) — quan sát lặp lại nhất quán ở gần như MỌI section nội dung (trừ Hero Banner và Sticky Bottom Bar, có nhóm "BACKGROUND & HÌNH ẢNH" riêng) trên cả 3 template: mỗi section đều mở đầu bằng nhóm "Nền section" gồm "Màu nền" (Color picker/Text) + "Ảnh nền" (Text input/Upload) — ví dụ §6.2 "Công nghệ nổi bật", §6.3 "Chi tiết FPT Camera AI", §6.4 "Các gói cước camera", §6.6 "Thương hiệu & Giải thưởng", §6.7/7.9/8.9 "FAQ Accordion", §7.2/8.2 "Dải Countdown độc lập", §7.3 "USP Công nghệ Wi-Fi 7", §7.4/8.4 "Các gói cước", §7.5 "Bảng so sánh thế hệ Wi-Fi", §7.6 "Đối tượng mục tiêu", §7.7/8.6 "Video Review", §8.3 "Ưu đãi, tiện ích", §8.7 "Hướng dẫn thủ tục đăng ký", §8.8 "Ưu đãi khuyến mãi" — tổng ~19 lần xuất hiện xuyên suốt cả 3 template, đều đúng 1 khuôn mẫu 2 field giống hệt nhau.
+
+**Source Location:** `DOC-v1.4-16 §6.2-6.4/6.6-6.7, §7.2-7.7/7.9, §8.2-8.4/8.6-8.9 (danh sách đầy đủ xem Source Detail SC-LDP-240)`
+
+**Analyst Note:** Khác hẳn BR07 "Màu nền toàn trang" (REQ-LDP-008, chỉ áp dụng phần thân Body của TOÀN TRANG, không ảnh hưởng Header/Footer, mặc định `#FFFFFF` khi trống) — đây là 1 lớp cấu hình nền THỨ HAI, phạm vi hẹp hơn (riêng từng section), hoàn toàn không được PRD (DOC-v1.4-01) nhắc tới ở bất kỳ mức nào. Vì đây là 1 pattern lặp lại đồng nhất (không phải field đặc thù riêng section nào), giữ 1 SC duy nhất theo đúng nguyên tắc đã áp dụng cho BR09 (SC-LDP-021 "áp dụng chung mọi ô nhập liệu") — test 1 section đại diện đủ để xác nhận cơ chế, không cần lặp lại cho cả 19 vị trí.
+
+**Scenarios liên quan:** SC-LDP-240
 
 ##### Block: Cấu trúc Template có sẵn
 
@@ -246,6 +273,8 @@
 > "1. Template: LDP Camera AI (8 Sections)" · "2. Template: LDP Campaign Wi-Fi 7 (9 Sections)" · "3. Template: LDP Internet (10 Sections)" · "4. Template: LDP SA - FPT Play (9 Sections)" · "5. Template: LDP Thu Lead (11 Sections)"
 
 **Source Location:** `DOC-v1.4-01 §VI.B.1-5, page 25-45`
+
+**✅ Corroborated, củng cố thêm bằng chứng cho C-CMS-017 (DOC-v1.4-16, 2026-08-03, KHÔNG tự sửa SC):** URD mới đếm trực tiếp số section trong NỘI DUNG/EDITOR (không phải badge ở bước chọn template) cho cả 3 template trong phạm vi: Camera AI = 8 (khớp PRD), Campaign Wi-Fi 7 = 9 (khớp PRD), **Internet = 10 (khớp PRD, xem §8 "Tổng số section quan sát được: 10")** — đây là bằng chứng THỨ 2 (sau `DOC-v1.4-08`, trang Internet đã publish thật) cho thấy số section THẬT của Internet = 10 đúng như PRD, KHÁC với số 11 mà badge ở bước chọn template (`DOC-v1.4-05` + `DOC-v1.4-15`) hiển thị — càng củng cố giả thuyết "badge chọn template bị hard-code sai" hơn là "PRD sai". SA-FPT Play/Thu Lead ngoài phạm vi URD này (§9 ghi rõ) nên không có thêm bằng chứng. Vẫn GIỮ NGUYÊN SC-LDP-043/044/045 theo đúng quyết định 2026-07-31 (chỉ ghi nhận, không tự sửa) — xem `C-CMS-017` cập nhật trong `MEMORY.md §6`.
 
 **Scenarios liên quan:** SC-LDP-041, SC-LDP-042, SC-LDP-043, SC-LDP-044, SC-LDP-045
 
@@ -290,6 +319,8 @@
 > "Khối Bộ đếm ngược ... Hỗ trợ 2 chế độ hiển thị: Dính liền chân Hero Banner (Case 1) hoặc Dải countdown độc lập giữa trang (Case 2)... Có thể bật tắt countdown cũng có thể hiển thị 2 countdown 1 lúc (mặc định sẽ tắt section này đi)"
 
 **Source Location:** `DOC-v1.4-01 §VI.A STT6, page 22 + §VI.B.2 mục "Timer", page 29`
+
+**✅ Corroborated (DOC-v1.4-16, 2026-08-03):** URD mới xác nhận đúng 2 cơ chế Countdown tách biệt ở cả 2 template Wi-Fi 7 và Internet — Case 1 "DẢI COUNTDOWN HẸN GIỜ (dính liền Hero)" nằm LỒNG trong section Hero Banner (checkbox "Bật dải Countdown dính liền Hero" + Tiêu đề/Nội dung/Thời gian kết thúc/CTA riêng, §7.1/8.1), Case 2 "Dải Countdown độc lập" là 1 section riêng biệt hoàn toàn (Tiêu đề* bắt buộc + Nội dung + Thời gian kết thúc + CTA, §7.2/8.2) — khớp đúng field-level với REQ-LDP-025. Không đổi SC-LDP-051/052/053.
 
 **Scenarios liên quan:** SC-LDP-051, SC-LDP-052, SC-LDP-053
 
@@ -836,6 +867,9 @@
 | SC-LDP-237 | Banner cuối trang (sticky-cam) CTA (Web): click điều hướng đúng URL đã cấu hình CMS | Hiển thị LDP trên kênh — Template Internet (Channel Render) | CTA chính — Internet | REQ-LDP-045 | DOC-v1.4-08 | CMS đã cấu hình nút CTA tại banner cuối trang với Text + URL/đích cụ thể, LDP đã publish | Trên trình duyệt Web (desktop), click nút CTA tại banner cuối trang | Trình duyệt điều hướng đúng tới đích đã cấu hình trên CMS, không sai/không lỗi 404/không mở nhầm trang khác | P1 | Functional | NEW |
 | SC-LDP-238 | Banner cuối trang (sticky-cam) CTA (Mobile): click điều hướng đúng URL đã cấu hình CMS | Hiển thị LDP trên kênh — Template Internet (Channel Render) | CTA chính — Internet | REQ-LDP-045 | DOC-v1.4-08 | CMS đã cấu hình nút CTA tại banner cuối trang với Text + URL/đích cụ thể, LDP đã publish | Trên trình duyệt Mobile, click nút CTA tại banner cuối trang | Trình duyệt điều hướng đúng tới đích đã cấu hình trên CMS, không sai/không lỗi 404/không mở nhầm trang khác | P1 | Functional | NEW |
 | SC-LDP-239 | Toggle ẩn/hiện 1 section riêng lẻ — không xóa cấu hình | Tạo/Sửa LDP | Toggle ẩn/hiện từng Section | REQ-LDP-046 | DOC-v1.4-15 | Đang ở màn cấu hình LDP (Cấu trúc LDP), có ≥2 section trong danh sách, LDP đã publish | Tắt Toggle "Hiển thị" của 1 section bất kỳ, lưu/hoàn thành, kiểm tra trang đã xuất bản; sau đó bật lại Toggle, lưu lại | Sau khi tắt: section đó KHÔNG hiển thị trên trang xuất bản (kênh khách hàng), nhưng vẫn còn nguyên trong danh sách "Cấu trúc LDP" trên CMS (không bị xóa, cấu hình/nội dung giữ nguyên); các section khác không đổi vị trí/nội dung. Sau khi bật lại: section hiển thị trở lại đúng vị trí cũ + đúng nội dung đã cấu hình trước đó (không bị reset) | P2 | Functional | NEW |
+| SC-LDP-240 | Cấu hình Nền riêng cho 1 Section (Màu nền + Ảnh nền), độc lập với Màu nền toàn trang | Tạo/Sửa LDP | Cấu hình Nền riêng theo Section | REQ-LDP-047 | DOC-v1.4-16 | Đang sửa 1 section bất kỳ (VD "Công nghệ nổi bật"), LDP đã set sẵn Màu nền toàn trang khác mặc định (BR07) | Mở nhóm "Nền section", set Màu nền + Ảnh nền riêng khác với Màu nền toàn trang, Lưu section, publish | Section đó hiển thị ĐÚNG Màu nền/Ảnh nền riêng đã set (không bị Màu nền toàn trang ghi đè); các section khác KHÔNG bị ảnh hưởng, vẫn theo Màu nền toàn trang (nếu chưa set riêng) | P2 | UI | NEW |
+| SC-LDP-241 | Dropdown "Số dòng/trang" hiển thị đủ/đúng 4 giá trị (5/10/20/50) | Danh sách LDP | Phân trang | REQ-LDP-029 | DOC-v1.4-16 | Đang ở màn danh sách LDP, chưa thao tác gì với dropdown "Số dòng/trang" | Mở dropdown "10 / trang" (chưa chọn) | Hiển thị đủ 4 giá trị: 5 / trang, 10 / trang (mặc định), 20 / trang, 50 / trang, đúng thứ tự | P2 | UI | NEW (gap — dropdown/enum option-list completeness, cùng lớp SC-LDP-075) |
+| SC-LDP-242 | Nút Previous/Next bị disable khi danh sách chỉ có 1 trang | Danh sách LDP | Phân trang | REQ-LDP-029 | DOC-v1.4-16 | Đang ở màn danh sách LDP, số bản ghi hiện có ≤ số dòng/trang đang chọn (chỉ đủ 1 trang duy nhất) | Quan sát nút Previous và Next | Cả 2 nút Previous và Next đều ở trạng thái disable (không bấm được) | P3 | UI | NEW |
 
 #### Source Detail per Scenario (verbatim quotes — `references/quoting-guide.md`)
 
@@ -1149,6 +1183,20 @@
 
 **Source Location:** `DOC-v1.4-15, video thao tác demo`
 **Analyst Note:** Cùng lớp phát hiện "gap chủ động qua bằng chứng UI thật" như REQ-LDP-030/037 (không PRD nhưng có rủi ro/giá trị thật rõ ràng). 2 điểm chưa rõ cơ chế (apply ngay vs cần lưu; ảnh hưởng preview vs live) → `C-CMS-028` OPEN non-blocking, SC viết đủ tổng quát để không phụ thuộc câu trả lời.
+
+##### SC-LDP-240 — Nền riêng theo Section, độc lập Màu nền toàn trang (NEW 2026-08-03, gap chủ động qua DOC-v1.4-16)
+**Source Quote:** không có trong PRD.
+> (gap) — mẫu lặp lại nhất quán "Nền section | Nhóm cấu hình" → "Màu nền | Color picker / Text" → "Ảnh nền | Text input / Upload" xuất hiện ở gần như mọi section nội dung của cả 3 template: §6.2 (Công nghệ nổi bật), §6.3 (Chi tiết FPT Camera AI), §6.4 (Các gói cước camera), §6.6 (Thương hiệu & Giải thưởng), §6.7 (FAQ Accordion Camera AI), §7.2 (Dải Countdown độc lập Wi-Fi7), §7.3 (USP Công nghệ Wi-Fi 7), §7.4 (Các gói cước Wi-Fi 7), §7.5 (Bảng so sánh thế hệ Wi-Fi), §7.6 (Đối tượng mục tiêu), §7.7 (Video Review Wi-Fi7), §7.9 (FAQ Wi-Fi7), §8.2 (Dải Countdown độc lập Internet), §8.3 (Ưu đãi, tiện ích), §8.4 (Danh sách gói Internet), §8.6 (Video Review Internet), §8.7 (Hướng dẫn thủ tục đăng ký), §8.8 (Ưu đãi khuyến mãi), §8.9 (FAQ Internet).
+
+**Source Location:** `DOC-v1.4-16, xem danh sách §section đầy đủ ở Source Quote trên`
+**Analyst Note:** PRD (DOC-v1.4-01) chỉ mô tả "Màu nền toàn trang" ở cấp TOÀN TRANG (BR07/REQ-LDP-008, chỉ Body, mặc định `#FFFFFF`) — hoàn toàn không nhắc tới khả năng mỗi SECTION có Màu nền/Ảnh nền RIÊNG. Đây là phát hiện có tần suất xuất hiện cao nhất (~19 lần) trong toàn bộ URD mới, đủ nhất quán để tin là 1 field thật (không phải lỗi quan sát 1 lần). Giữ 1 SC duy nhất (không nhân theo từng section) vì đây là 1 cơ chế/pattern kỹ thuật lặp lại giống hệt nhau, cùng cách xử lý đã áp dụng cho BR09 (SC-LDP-021).
+
+##### SC-LDP-241 / SC-LDP-242 — Dropdown "Số dòng/trang" completeness + Previous/Next disable khi 1 trang (NEW 2026-08-03, gap chủ động qua DOC-v1.4-16)
+**Source Quote:**
+> "16 | Số dòng/trang | 10 / trang | Dropdown | Các lựa chọn: 5 / trang, 10 / trang, 20 / trang, 50 / trang." · "17 | Phân trang | Previous, Page 1, Next | Pagination | Previous và Next bị vô hiệu hóa khi chỉ có một trang." (§10.1) + "Đổi số dòng/trang | Chọn 5/10/20/50 dòng mỗi trang | Cập nhật số lượng bản ghi tối đa hiển thị trên mỗi trang." · "Phân trang | Nhấn Previous, số trang hoặc Next | Điều hướng giữa các trang; nút bị disabled khi không có trang tương ứng." (§10.3)
+
+**Source Location:** `DOC-v1.4-16 §10.1 STT16-17 + §10.3`
+**Analyst Note:** SC-LDP-064 (đã có từ trước) chỉ test hành vi ĐỔI trang/số dòng chung chung, KHÔNG từng verify (a) bản thân dropdown liệt kê đủ 4 giá trị cụ thể — cùng lớp gap "Dropdown/Enum option-list completeness" đã áp dụng cho SC-LDP-075 (`analyze-requirements/references/init.md`); (b) trạng thái disable của Previous/Next khi CHỈ CÓ 1 trang — 1 Given hoàn toàn khác (cần ít bản ghi hơn thay vì nhiều hơn), pass/fail độc lập với SC-LDP-064. Tách 2 SC riêng theo đúng nguyên tắc 1-SC-1-objective (2 cơ chế/precondition độc lập).
 
 ## Scenarios — CARRIED (reference only)
 
