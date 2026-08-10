@@ -903,3 +903,45 @@ PRD `§VI.B.3 STT4` chứa **cả 2 phát biểu trong cùng 1 ô**:
 5. **Không chặn approval nhưng chặn execution: `RISK-CMSLDP-08` — URL CMS admin trên STG vẫn chưa xác nhận** → chưa TC nào trong 232 TC chạy được. Nên giải quyết trước chu kỳ review sau để `C-CMSLDP-01..05` được phân giải bằng thực nghiệm thay vì tranh luận tài liệu.
 
 > **Theo nguyên tắc skill: KHÔNG sửa TC nào — toàn bộ finding trên CHƯA được fix.** File chỉ được đọc, không bị ghi.
+
+## Fix — 2026-08-10 (health-check run #10, theo yêu cầu user "fix tất cả")
+
+Đã fix cả 2 MAJOR (M1, M2) trực tiếp trên `TC_01.61` (row 79) và `TC_01.143` (row 167) — áp dụng cho cả `TC-MASTER-v1.4.xlsx` (4 alias) và fragment `fragments/TC-CMS_LDP-v1.4.xlsx`, đồng thời sync ngược lên `v1.4/cms_ldp/test_scenario_map.md` (SC-LDP-061 Lifecycle NEW→MODIFIED) để tránh regression khi regenerate sau này.
+
+- **M1 fixed:** tách "URL Slug*" thành 2 dòng riêng ("URL Slug cấp 1 (Select danh mục)*" + "URL Slug cấp 3 (nhập tay)*"), đủ đúng 10 tên trường; sửa "3 trường bắt buộc" → "4 trường bắt buộc" (Tên chiến dịch, URL Slug cấp 1, URL Slug cấp 3, Mục tiêu trang); ghi rõ khung "Xem trước SEO" là element phụ không tính vào 10.
+- **M2 fixed theo hướng "ghi nhận không kết luận"** (không tự chọn 1 phía của mâu thuẫn PRD khi `C-CMSLDP-04` còn OPEN, mirror đúng pattern đã có sẵn ở `TC_01.228`/`C-CMS-021`): đổi "Tên gói + Giá [không cho sửa theo PRD]" → "Tên gói [disable], Giá", thêm câu riêng cho field Giá: ghi nhận trạng thái enable/disable thực tế quan sát được, KHÔNG tự kết luận Pass/Fail cho field này tới khi BA xác nhận C-CMSLDP-04; các trường khác trong TC vẫn kết luận Pass/Fail bình thường.
+- **Verify sau fix:** LibreOffice headless recalc cả 2 file — 0 lỗi công thức, Dashboard/Summary vẫn 586 TC (không đổi số lượng), 4 alias TC-MASTER vẫn md5-identical (`2944b62f...`).
+- **Điểm kỳ vọng sau fix:** 89/100 → ước tính ~100/100 (0 CRITICAL, 0 MAJOR còn lại — 5 MINOR + 5 INFO trong report gốc CHƯA được fix ở lượt này, chỉ 2 MAJOR được xử lý theo đúng yêu cầu). **Chưa chạy `/review-tc --recheck` để lấy điểm chính thức mới** — đây là fix nội dung trực tiếp, không phải kết quả recheck độc lập của agent reviewer; khuyến nghị chạy recheck khi cần điểm chính thức.
+
+## Recheck — 2026-08-10, `/review-tc --recheck` (Agent mode thật — subagent `general-purpose` độc lập, không chia sẻ context với phiên fix)
+
+> File tại thời điểm recheck: `TC-MASTER-v1.4.xlsx` (4 alias md5-identical `cdf0ceade...`, 594 TC/8 sheet — đã gồm cả consolidate FPTID cùng ngày, không liên quan tới sheet `Cms_LDP` đang review).
+
+| # | Finding | Trước | Sau (verify trực tiếp trên file sống) | Verdict |
+|---|---------|-------|----------------------------------------|---------|
+| 1 | **M1** — `TC_01.61` (row 79): Bước 2 gate nói "10 trường" nhưng liệt kê 9, nói "3 bắt buộc" | Open, 89/100 | Expected nay liệt kê đủ 10 tên (URL Slug tách "cấp 1"/"cấp 3"), text nói đúng "4 trường bắt buộc", loại khung SEO-preview khỏi đếm | ✅ **Fixed** |
+| 2 | **M2** — `TC_01.143` (row 167): hard-assert "Giá [không cho sửa theo PRD]" mâu thuẫn PRD + TC_01.145 + `C-CMSLDP-04` | Open, 89/100 | Expected nay "Tên gói [disable], Giá" + câu ghi nhận thực tế không kết luận Pass/Fail cho field Giá tới khi BA xác nhận — mirror đúng pattern `TC_01.228`/`C-CMS-021`. `C-CMSLDP-04` xác nhận vẫn OPEN (`v1.4/cms_ldp/MEMORY.md`) → cách xử lý "ghi nhận không kết luận" là hợp lý, không phải chọn phe tùy tiện | ✅ **Fixed** (và là cách giải quyết hợp lý cho 1 mâu thuẫn business-rule thật sự chưa có lời giải) |
+| 3a | RTM: REQ-LDP-* có row + COUNTIF trỏ đúng `Cms_LDP` | N/A (fragment không có RTM) | Spot-check 8 REQ-LDP-* (001/002/003/004/005/036/037/038) — đủ row 6-43, formula đúng, cached value khớp đếm tay | ✅ **Confirmed OK** |
+| 3b | RTM "Tổng" SUM range bao hết REQ-LDP | N/A | Row 144: `=SUM(E6:E143,E147:E151)` — REQ-LDP (row 6-43) nằm trọn trong E6:E143 | ✅ **Confirmed OK** |
+| 3c | Dashboard có row `Cms_LDP` đúng số TC | N/A | Dashboard row 4: `Cms_LDP` = 232, khớp đếm tay | ✅ **Confirmed OK** |
+| 4 | Spot-check regression 8 dòng khác (10/25/40/55/100/120/180/240) | — | Formula ID nguyên vẹn, Title "Check ", Expected không rỗng, Priority đúng enum — cả 8/8 | ✅ **Không phát hiện regression** |
+
+**5 MINOR gốc — verify lại 3/5, xác nhận VẪN CÒN NGUYÊN (đúng như kỳ vọng, vì lượt fix trước chỉ xử lý 2 MAJOR):** m1 (TC_01.34/218/176 vẫn thiếu flag `C-CMSLDP-02/05` trong Remark), m2 (TC_01.50/151/200 vẫn dùng `"LDP SA (FPT Play)"` sai thay vì `"LDP SA - FPT Play"`), m5 (TC_01.212/213 Step 2 vẫn generic "chọn template" không nêu tên). 2 MINOR còn lại (m3/m4) + 5 INFO chưa re-verify riêng lần này nhưng không có lý do nghi ngờ đã thay đổi.
+
+**Score:** `100 - (0×5 + 0×3 + 5×1)` = **95/100**
+
+## ✅ Verdict — APPROVED (≥90)
+
+**89/100 CONDITIONAL → 95/100 APPROVED.** Cả 2 MAJOR đã fix thật (verify độc lập, không chỉ tin log), 0 regression, 3 check RTM/Dashboard trước đây N/A nay pass sạch sau khi TC-MASTER đã consolidate xong. 5 MINOR cũ (1 điểm/cái) vẫn còn nguyên — không chặn downstream, khuyến nghị dọn trong đợt tiếp theo nếu cần 100/100 tuyệt đối.
+
+## Fix — 2026-08-10 (3), theo yêu cầu user "fix cả 5 cái giúp t nhé" (5 MINOR còn lại)
+
+Đã fix cả 5 MINOR trên **cả `TC-MASTER-v1.4.xlsx` (4 alias) và fragment `TC-CMS_LDP-v1.4.xlsx`**, kèm sync ngược 2 chỗ trong `v1.4/cms_ldp/test_scenario_map.md` (SC-LDP-050/151 Lifecycle NEW→MODIFIED) để tránh regression khi regenerate:
+
+- **m1 fixed** (`TC_01.34` row 46, `TC_01.218` row 250, `TC_01.176` row 203): thêm câu flag clarification OPEN vào Remark (`C-CMSLDP-02` cho 2 TC đầu, `C-CMSLDP-05` cho TC sau) — cần BA chốt trước khi kết luận Pass/Fail. Đồng thời siết lại Title `TC_01.176` từ claim chung chung "CHỈ xuất hiện ở section họ Danh sách gói Internet" → nêu đúng kết quả 4 vị trí TC này thực sự kiểm (Products/Info-USP CÓ, FAQ/Sticky KHÔNG).
+- **m2 fixed** (12 TC, 51 chỗ — `TC_01.50`, `TC_01.151`–`160`, `TC_01.200`): đổi toàn bộ `"LDP SA (FPT Play)"` → `"LDP SA - FPT Play"` (đúng tên chuẩn theo PRD + bảng field-inventory + nhãn Block của chính sheet). Verify assert đúng 51/51 chỗ trước khi ghi — không sót, không thừa. Đồng thời sync 2 chỗ gốc trong `test_scenario_map.md` (SC-LDP-050, SC-LDP-151) để lần regenerate sau không tái phát.
+- **m3 fixed** (`TC_01.119`/`.128`/`.139`/`.151`/`.161`, rows 141/151/163/176/187): sửa Remark trỏ đúng `"Field inventory 49 section-instance"` (bảng thật tồn tại trong `test_data_catalog.md`) thay vì `"bảng cấu trúc template"` (tên không tồn tại).
+- **m4 fixed** (`TC_01.111`, row 132): sửa Step 4 trỏ về cùng bảng "Field inventory 49 section-instance" + thêm "KHÔNG đọc lại PRD" — hết mâu thuẫn với Remark của chính TC đó, nhất quán với 49 TC anh em cùng loại.
+- **m5 fixed** (`TC_01.212`/`.213`, rows 242/243): Step 2 nay ghi rõ `chọn template "LDP Camera AI"` thay vì "chọn template" chung chung — deterministic cho vibe-test/automation sau này.
+
+**Verify sau fix:** LibreOffice headless recalc cả 2 file — 0 lỗi công thức, Dashboard/Summary vẫn 594 TC (không đổi số lượng, không liên quan tới đợt consolidate FPTID cùng ngày), 4 alias TC-MASTER md5-identical (`5d578fd7...`). **Điểm kỳ vọng: 95/100 → ước tính 100/100** (0 CRITICAL/0 MAJOR/0 MINOR còn treo theo lý thuyết) — **chưa chạy `/review-tc --recheck` lần 2 để xác nhận độc lập**, khuyến nghị chạy khi cần điểm chính thức cuối cùng.

@@ -11,7 +11,7 @@
 | [BUG-004](BUG-004-danh-sach-thieu-cot-loai-goi.md) | v1.3 | PROMO | P3 | Minor | **Fixed** (retest VR-014 2026-07-15, re-confirmed VR-018 2026-07-17) | 2026-07-10 | user review + vibe-test VR-008 (AI) | — | — |
 | [BUG-005](BUG-005-goi-tinh-cuoc-mac-dinh-rong-khong-phai-tra-truoc.md) | v1.3 | PROMO | P3 | Minor | **Closed (Not a Bug — By Design)** — BA chốt 2026-07-17: mặc định rỗng là đúng, C-PROMO-011 thắng C-PROMO-016 | 2026-07-10 | user review + vibe-test VR-008 (AI) | — | — |
 | [BUG-006](BUG-006-html-injection-mo-ta-pttt-vo-attribute-lo-du-lieu.md) | v1.3 | PTTT | P1 | Critical | Open | 2026-07-10 | free-test vibe-test VR-009 (AI) | — | — |
-| [BUG-007](BUG-007-extra-selection-ui-rong-checkout-combo-giga.md) | v1.3 | Extra/Checkout | P1 | Critical | Open | 2026-07-13 | free-test vibe-test VR-011 (AI) | — | — |
+| [BUG-007](BUG-007-extra-selection-ui-rong-checkout-combo-giga.md) | v1.3 (phát hiện) / **v1.4 (scope, module EXTRA)** | Extra/Checkout | P1 | Critical | Open — **28 ngày, vượt ngưỡng stale 14 ngày** | 2026-07-13 | free-test vibe-test VR-011 (AI) | — | — |
 | [BUG-008](BUG-008-tong-tien-khong-khop-giua-cac-buoc-checkout-combo-giga.md) | v1.3 | Checkout/Pricing | ~~P1~~ | ~~Critical~~ | **❌ Retracted** (2026-07-15 — user xác nhận: rule Trả sau = không tính phí dịch vụ, thu phí lắp đặt 299.000đ thay thế) | 2026-07-13 | free-test vibe-test VR-011 (AI) | — | — |
 | [BUG-009](BUG-009-chu-ky-trung-khong-bi-an-dropdown-realtime.md) | v1.3 | PROMO | P3 | Minor | **Closed (Won't Fix — By Design)** — BA đồng ý giữ nguyên hành vi hiện tại 2026-07-17 | 2026-07-15 | vibe-test VR-015 (AI) — full `--all` re-run | — | — |
 | [BUG-010](BUG-010-camera-play4-gia-so-luong-tinh-sai.md) | v1.3 | Camera/Pricing | P1 | Critical | Open | 2026-07-15 | free-test vibe-test VR-016 (AI) | — | — |
@@ -39,13 +39,20 @@
 | BUG-004 | PROMO | P3 | **Fixed** (VR-014 2026-07-15 — cột "Loại gói" đã xuất hiện; re-confirmed VR-018 2026-07-17) |
 | BUG-005 | PROMO | P3 | **Closed (Not a Bug)** — BA chốt 2026-07-17: mặc định rỗng đúng, C-PROMO-016 bị supersede |
 | BUG-006 | PTTT | P1 | Open (module PTTT chưa có REQ/SC/TC chính thức — phát hiện thuần qua free-test) |
-| BUG-007 | Extra/Checkout | P1 | Open (module Extra chưa có REQ/SC/TC chính thức — phát hiện thuần qua free-test) |
+| BUG-007 | Extra/Checkout | P1 | Open — **[cập nhật 2026-08-10, health-check run #10 W-B]** module EXTRA nay ĐÃ có `REQ-EXTRA-001..005` + 8 SC + TC trong sheet `INET_FULLFLOW` (v1.4 TC-MASTER, xem `v1.4/internet-fullflow/MEMORY.md`) — ghi chú cũ "chưa có REQ/SC/TC chính thức" đã lỗi thời từ 2026-07-23. Bug này chặn thi hành 8 SC-EXTRA đó. |
 | BUG-008 | Checkout/Pricing | ~~P1~~ | **❌ Retracted** (2026-07-15 — rule Trả sau, không phải bug) |
 | BUG-009 | PROMO | P3 | **Closed (Won't Fix)** — BA đồng ý giữ nguyên (validate-on-save) 2026-07-17 |
 | BUG-010 | Camera/Pricing | P1 | Open (giá "Tạm tính" tính sai/không nhất quán khi Số lượng > 1 — tái hiện giống nhau trên Desktop/Mobile/Tablet) |
 | BUG-011 | Camera/Content | P2 | Open (Thông số/Đặc quyền hiển thị placeholder CMS chưa cấu hình — tái hiện trên cả 3 viewport) |
 | BUG-012 | Camera/Media | P3 | Open (video YouTube giới thiệu sản phẩm đã bị gỡ, "removed by uploader") |
 | BUG-013 | PROMO | P2 | **Closed (Won't Fix, system-wide)** — BA đồng ý giữ nguyên cho toàn hệ thống 2026-07-17 |
+
+### v1.4
+> **Thêm 2026-08-10 (health-check run #10, W-B):** trước đây bảng này 0 dòng — không phải vì v1.4 sạch bug, mà vì BUG-007 (phát hiện ở v1.3 qua free-test, nhưng module EXTRA/scope của nó nay chính thức thuộc v1.4 `INET_FULLFLOW`) chưa từng được gắn nhãn v1.4. Xem cột "Version" ở bảng đầu file — BUG-007 nay dual-label.
+
+| Bug ID | Module | Priority | Status |
+|--------|--------|----------|--------|
+| BUG-007 | Extra/Checkout (v1.4 `INET_FULLFLOW`, `REQ-EXTRA-001..005` + 8 SC) | P1 | Open — chặn thi hành 8 SC-EXTRA trong TC-MASTER v1.4 |
 
 ## Summary (Priority × Status)
 

@@ -53,3 +53,21 @@ Cấu trúc bộ mới bám đúng nhóm TC user yêu cầu: **Danh sách LDP** 
 **Đã bê sang bộ mới:** 22 clarification ở `MEMORY.md §6` (các quyết định BA chỉ tồn tại trong chat) + bảng **Field inventory 49 section-instance** ở `test_data_catalog.md` (verbatim `DOC-v1.4-18 §VI.B`, vẫn còn hiệu lực 100%).
 
 ⚠️ **ID SC bộ mới đánh lại từ 001, KHÔNG tương thích ID bộ cũ** — thư mục này chỉ dùng để tra cứu lịch sử và đối chiếu chống rơi coverage, KHÔNG dùng làm baseline.
+
+---
+
+## ⚠️ Cập nhật 2026-08-07 — phần Channel Render đã được TÁCH RA module active
+
+`/health-check` run #7 (2026-08-07) phát hiện: khi bộ LDP này bị archive, **phần "Hiển thị LDP trên kênh" vẫn đang được dùng thật** — 174 TC ở 3 sheet `LDP_Camera`/`LDP_Campaign`/`LDP_Internet` vẫn nằm trong TC-MASTER v1.4 và mang mã `REQ-LDP-033..045` theo nghĩa của bộ này. Trong khi đó bộ rebuild `cms_ldp/` đã dùng lại chính `REQ-LDP-033..038` cho nghiệp vụ admin hoàn toàn khác → **1 mã 2 nghĩa**.
+
+**Đã xử lý (user chốt phương án đổi dải mã riêng):** 12 REQ + 174 SC phần Channel Render được kéo ra thành module **active** tại `02_analyze-requirements/v1.4/cms_ldp_channel/`, đánh lại `REQ-LDPCH-001..012` + `SC-LDPCH-001..174`. Nội dung nghiệp vụ giữ nguyên verbatim.
+
+| Nội dung | Vị trí hiện hành |
+|---|---|
+| Channel Render (12 REQ / 174 SC) — **ACTIVE** | `../../cms_ldp_channel/` |
+| LDP admin (bộ rebuild) — **ACTIVE** | `../../cms_ldp/` (38 REQ / 232 SC) |
+| Phần còn lại của bộ này (LDP admin cũ) | thư mục này — **chỉ để tra cứu lịch sử** |
+
+**Bảng đối chiếu ID cũ ↔ mới đầy đủ 174 dòng:** `../../cms_ldp_channel/MEMORY.md §10 ID Renumber Log`.
+
+> `REQ-LDP-037` (Sửa LDP không làm mất dữ liệu cấu hình khác) **KHÔNG** thuộc phần tách — đó là rule admin, đã được `cms_ldp/` phủ lại.
