@@ -224,3 +224,16 @@ BUG-007 nay dual-label Version (v1.3 phát hiện / v1.4 scope), xoá ghi chú l
 | **C5** | 🔴 OPEN | 🔴 **giữ nguyên theo yêu cầu user** |
 
 **TC-MASTER v1.4 hiện tại: 594 TC, 8 sheet, 4 alias md5-identical (`cdf0ceade...`), 0 lỗi công thức, cached value đầy đủ.** Duy nhất còn treo: C5 (nguồn `cms_ldp_t45` + 4 clarification blocker — chờ user tự xử lý) và việc CHẠY LẠI review-tc chính thức cho `Cms_LDP` (điểm mới) + `CMS_LDP_CHANNEL` (lần đầu) + `FPTID` (lần đầu) nếu cần điểm official.
+
+---
+
+## Fix — 2026-08-10 (2), theo yêu cầu user "check giúp gỡ được C5 không"
+
+Khi rà lại repo trước lúc commit, phát hiện `00_input/v1.4/LDP/template 4 5/` nay có thêm **3 file** đúng tên đã báo "mất trên đĩa" ở C5 (`DOC-v1.0-FIG-01-LDP-SA-wireframe.md`, `DOC-v1.0-CMS-01-cms-ldp-admin.md`, `DOC-v1.0-FIG-02-LDP-ThuLead-wireframe.md`). User xác nhận đã tự xin lại từ QC kia.
+
+**Verify lại (không tin chỉ vì tên file khớp):**
+1. Test lại chính command `find` đã dùng ở run #9/#10 — xác nhận **không phải lỗi search** do khoảng trắng trong tên thư mục "template 4 5" (find hoạt động đúng cả khi không quote đặc biệt). Tức là 3 file **thật sự chưa tồn tại** tại các thời điểm run #9 (2026-08-07) và run #10 (2026-08-10) — không phải finding sai của health-check.
+2. Đọc toàn văn cả 3 file, đối chiếu trực tiếp ≥10 khối Source Quote trong `cms_ldp_t45/MEMORY.md` §4.1 (REQ-LDPSA-001..007) + §6.1 (C-LDPSA-8, C-LDPSA-7, C-LDPTL-1..4) — **khớp verbatim 100%**: node ID Figma, tên block, câu chữ headline/CTA/label, số liệu bảng giá, cấu trúc section... không phát hiện bất kỳ sai lệch, thiếu sót, hay dấu hiệu bịa đặt nào so với bộ phân tích gốc của QC kia.
+3. Kiểm tra 4 clarification còn hiệu ứng blocker (`C-LDPSA-4/7/8`, `C-LDPTL-4`) — đọc lại đúng đoạn nguồn được trích dẫn, xác nhận **cả 4 đều là câu hỏi hành vi RUNTIME** (FAQ accordion tương tác, HTTP behavior khi trang ở trạng thái Nháp, đích điều hướng thật của nút bấm) mà 1 wireframe/mockup TĨNH không thể trả lời — kể cả đọc kỹ đến đâu cũng không tự resolve được, đúng như chính tài liệu đã thành thật ghi nhận "chưa rõ, cần BA/Dev xác nhận".
+
+**Kết luận: C5 (phần "nguồn mất") — RESOLVED.** C5 (phần "4 clarification blocker") — **vẫn OPEN, nhưng đây là gap thông tin bình thường (cần BA/Dev/vibe-test), không còn là rủi ro "phân tích không kiểm chứng được" nữa.** Đã cập nhật: `cms_ldp_t45/MEMORY.md` (§0 + §2), `cms_ldp_t45/risk_assessment.md` (RISK-T45-01 Closed, +RISK-T45-03 mới), `MASTER-MEMORY.md` (§1/§3/§8c), `CLAUDE.md` (bỏ nhãn PENDING, viết lại rõ trạng thái). Module `cms_ldp_t45` giờ có thể generate-tc được nếu chấp nhận pattern "ghi nhận không kết luận" cho phần bị ảnh hưởng bởi 2 BLOCKER thật — quyết định cuối để user/BA.

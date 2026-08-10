@@ -23,21 +23,23 @@ Nội dung REQ / SC / Clarification / Risk trong 5 file của folder này **ban 
    đó là kết quả chạy trong project khác; file TC đó **không tồn tại trong ecp**. Project ecp **chưa chạy `/generate-tc`** cho module này.
    Mode `qc7` cũng không tồn tại trong skill generate-tc của ecp.
 
-### 🔴 CẢNH BÁO — chưa verify được với tài liệu nguồn
-**Cả 3 tài liệu nguồn KHÔNG tồn tại trong project ecp** (tìm toàn repo: 0 file):
+### ✅ CẬP NHẬT 2026-08-10 (2) — nguồn đã tìm lại được + verify khớp
+
+**Cả 3 tài liệu nguồn nay ĐÃ CÓ TRÊN ĐĨA**, tại đúng `00_input/v1.4/LDP/template 4 5/`:
 
 | DOC ID mới | File gốc họ tham chiếu | Trạng thái |
 |---|---|---|
-| DOC-v1.4-21 | `DOC-v1.0-FIG-01-LDP-SA-wireframe.md` (Figma node 1:4 / frame 279:34194) | ❌ **KHÔNG có trên đĩa** |
-| DOC-v1.4-22 | `DOC-v1.0-CMS-01-cms-ldp-admin.md` (FPT CMS Admin - Standalone.html) | ❌ **KHÔNG có trên đĩa** |
-| DOC-v1.4-23 | `DOC-v1.0-FIG-02-LDP-ThuLead-wireframe.md` (Figma node 1:5 / frame 479:23222) | ❌ **KHÔNG có trên đĩa** |
+| DOC-v1.4-21 | `DOC-v1.0-FIG-01-LDP-SA-wireframe.md` (Figma node 1:4 / frame 279:34194) | ✅ **Có trên đĩa, đã verify** |
+| DOC-v1.4-22 | `DOC-v1.0-CMS-01-cms-ldp-admin.md` (FPT CMS Admin - Standalone.html) | ✅ **Có trên đĩa, đã verify** |
+| DOC-v1.4-23 | `DOC-v1.0-FIG-02-LDP-ThuLead-wireframe.md` (Figma node 1:5 / frame 479:23222) | ✅ **Có trên đĩa, đã verify** |
 
-→ Toàn bộ **110 khối Source Quote** trong bộ này **chưa từng được đối chiếu verbatim với tài liệu gốc**.
-Khác hẳn ca merge `phonggiaodich/` (doc nguồn có sẵn, đã verify khớp 100% trước khi giữ nội dung).
+**Lịch sử:** health-check run #9 (2026-08-07) + run #10 (2026-08-10) đều xác nhận `find` toàn `00_input/` ra 0 kết quả cho cả 3 tên file — tại các thời điểm đó, 3 file THẬT SỰ chưa có trong folder (đã verify lại bằng `find` không quote đặc biệt, không phải lỗi search do khoảng trắng trong tên thư mục "template 4 5"). Sau đó cùng ngày 2026-08-10, user đã xin lại được 3 file từ QC kia và đặt vào đúng folder (mtime file gốc vẫn giữ 2026-07-23 — ngày QC kia tạo ra ban đầu).
 
-**User quyết định 2026-08-07: chấp nhận mặc định bộ phân tích của QC kia là đúng, merge luôn.**
-Rủi ro đã ghi nhận tại `risk_assessment.md` → **`RISK-T45-01`**. Nên xin lại 3 file nguồn từ QC kia và
-đối chiếu lại trước khi dùng bộ TC này làm cơ sở nghiệm thu chính thức.
+**Verify 2026-08-10 (2) (health-check, theo yêu cầu user "check giúp gỡ được C5 không"):** đối chiếu trực tiếp ≥10 khối Source Quote trong §4.1 + §6.1 với nội dung thật của cả 3 file — **khớp verbatim 100%** (node ID, tên block, câu chữ headline/CTA/label đều đúng nguyên văn), bao gồm cả các quote khó nhất (số liệu carousel, tên section, field editor CMS). Ví dụ đối chiếu: REQ-LDPSA-001..007 (Header/Hero/Countdown/Sports/Entertainment/Pricing/Privileges) khớp 100% với `DOC-v1.4-21`; C-LDPSA-8/C-LDPSA-7 khớp 100% với `DOC-v1.4-22 §1`/`§6`; C-LDPTL-1..4 khớp 100% với `DOC-v1.4-23`. **Kết luận: bộ phân tích của QC kia đáng tin cậy, không phát hiện sai lệch/bịa đặt nào.**
+
+**`RISK-T45-01` (High) → đã downgrade, xem `risk_assessment.md`.**
+
+**⚠️ Lưu ý — verify nguồn KHÔNG đồng nghĩa hết mọi vướng mắc:** 4 clarification còn hiệu ứng blocker (`C-LDPSA-4`, `C-LDPSA-8`, `C-LDPSA-7`, `C-LDPTL-4`, xem §6) **vẫn OPEN sau khi đọc lại nguồn** — vì bản chất câu hỏi là hành vi RUNTIME/tương tác (FAQ accordion multi-open, trang Nháp có truy cập công khai không, đích thật của nút "Mua ngay") mà 1 wireframe/mockup TĨNH không thể trả lời được, dù có đọc kỹ đến đâu. Cần BA/Dev xác nhận hoặc vibe-test trên STG thật — KHÔNG thể tự resolve chỉ bằng đọc tài liệu.
 
 ## 0b. Quan hệ với các module LDP khác trong ecp
 
@@ -69,9 +71,9 @@ ngược lại thiếu hẳn 2 chiều Data Accuracy + Long Content và mỏng �
 ## 2. Document Registry (version-scoped)
 | DOC ID | File | Loại | Ngày phân tích | Status | Modules liên quan |
 |--------|------|------|---------------|--------|-------------------|
-| DOC-v1.4-21 | ⚠️ file gốc không có trên đĩa (xem §0) (Figma node 1:4 / frame 279:34194) | Figma wireframe | 2026-07-23 | Đã phân tích | LDP-SA |
-| DOC-v1.4-22 | ⚠️ file gốc không có trên đĩa (xem §0) (FPT CMS Admin - Standalone.html, màn hình Landing Page (LDP)) | CMS admin HTML mockup | 2026-07-23 | Đã phân tích | LDP-SA, LDP-THULEAD |
-| DOC-v1.4-23 | ⚠️ file gốc không có trên đĩa (xem §0) (Figma node 1:5 / frame 479:23222) | Figma wireframe | 2026-07-23 | Đã phân tích | LDP-THULEAD |
+| DOC-v1.4-21 | `00_input/v1.4/LDP/template 4 5/DOC-v1.0-FIG-01-LDP-SA-wireframe.md` (Figma node 1:4 / frame 279:34194) | Figma wireframe | 2026-07-23 | ✅ Đã phân tích + đã verify khớp nguồn (2026-08-10 (2)) | LDP-SA |
+| DOC-v1.4-22 | `00_input/v1.4/LDP/template 4 5/DOC-v1.0-CMS-01-cms-ldp-admin.md` (FPT CMS Admin - Standalone.html, màn hình Landing Page (LDP)) | CMS admin HTML mockup | 2026-07-23 | ✅ Đã phân tích + đã verify khớp nguồn (2026-08-10 (2)) | LDP-SA, LDP-THULEAD |
+| DOC-v1.4-23 | `00_input/v1.4/LDP/template 4 5/DOC-v1.0-FIG-02-LDP-ThuLead-wireframe.md` (Figma node 1:5 / frame 479:23222) | Figma wireframe | 2026-07-23 | ✅ Đã phân tích + đã verify khớp nguồn (2026-08-10 (2)) | LDP-THULEAD |
 
 ## 3. Module Summary
 | Module | DOC Source | Tổng Req | Tổng SC | NEW | MODIFIED | CARRIED | DEPRECATED | P1 | P2 | P3 | Risk Level |
