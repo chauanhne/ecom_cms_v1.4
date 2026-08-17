@@ -1,5 +1,6 @@
-# Vibe Locators — MERGED (latest) — VR-001 (v1.0) + VR-002 (INET) + VR-003 (CAM) + VR-004 (COMMON+CO regression on Camera) + VR-005+VR-006+VR-007+VR-008 (PROMO admin) + VR-009 (PTTT admin, free-test) + VR-010 (Gói bán/PKG admin, free-test) + VR-011 (Extra module, Combo Giga checkout, free-test) + VR-018 (PROMO admin, targeted regression + GO/NO-GO) — updated 2026-07-17
+# Vibe Locators — MERGED (latest) — VR-001 (v1.0) + VR-002 (INET) + VR-003 (CAM) + VR-004 (COMMON+CO regression on Camera) + VR-005+VR-006+VR-007+VR-008 (PROMO admin) + VR-009 (PTTT admin, free-test) + VR-010 (Gói bán/PKG admin, free-test) + VR-011 (Extra module, Combo Giga checkout, free-test) + VR-018 (PROMO admin, targeted regression + GO/NO-GO) + VR-019 (module FPTID, PARTIAL — blocked bởi thiếu credential) — updated 2026-08-11
 
+> ✅⚠️ VR-019 update (2026-08-11, FINAL): module **FPTID** (Đăng nhập/Đăng xuất qua FPT ID) — **8/8 TC PASS** sau 2 lượt chạy trên `https://uat.fpt.vn/`. Lượt 1: TC_10.2 FAIL 3/3 lần (login OTP hợp lệ nhưng callback trả về HTTP 500, `chrome-error://` title "staging.fpt.vn"), chặn 5 TC phụ thuộc. Đã thử `https://beta.fpt.vn/` nhưng SSO redirect sang `accounts.fpt.vn` (không phải `-stag`) khiến OTP test bị từ chối — không dùng. **Lượt 2 (rerun toàn bộ theo yêu cầu user, session mới): TC_10.2 PASS, cả 8 TC PASS** (login Account A "CAO VAN KHANG" + Account B "NGUYỄN VĂN VẬN", logout, reload, back đều đúng). **⚠️ Kết luận: HTTP 500 là lỗi FLAKY/transient, không phải deterministic** — khuyến nghị theo dõi thêm, không coi module đã ổn định tuyệt đối. Domain SSO thật = `accounts-stag.fpt.vn`. ⚠️ Base URL cuối = `uat.fpt.vn` (khác `staging.tongdaiwifi.vn` chính thức) — cần BA xác nhận domain đúng. Xem chi tiết cuối file.
 > 🟡 VR-018 update (2026-07-17): recheck có mục tiêu module PROMO (Danh sách/Tạo mới/Sửa 1/Sửa nhiều) trên data MỚI (id=74,75) theo yêu cầu user. **BUG-001 và BUG-003 (cả 2 P1 Critical) confirmed vẫn Fixed lần 2** (retest độc lập, khác record so với VR-014). BUG-004 vẫn Fixed. **BUG-005 (P3) và BUG-013 (P2) vẫn Open, tái hiện y hệt.** Kết luận: 🟡 **GO có điều kiện lên production** — xem chi tiết cuối file.
 
 > **Merged file for implement-automation.** VR-002 (2026-07-06) section appended at bottom covers INET checkout register-step + CO v1.3 (radio Nhà riêng/Chung cư) + admin-convert popup + payment-step mirror. VR-001 section below is v1.0 (product detail + UF/CAM/AP checkout). VR-005+VR-006+VR-007+VR-008 (2026-07-10, bottom) cover **admin Product Hub — module PROMO** (khác domain/khác app hoàn toàn với customer checkout ở trên). VR-009 (2026-07-10) cover **admin Product Hub — module PTTT "Ưu đãi PTTT"** (`/content/checkout`) — free-test, module chưa có TC chính thức. VR-010 (2026-07-10, cuối file) cover **admin Product Hub — module "Gói bán" (PKG)** (`/content/sales-package`) — free-test, module chưa có TC chính thức. VR-011 (2026-07-13, cuối file) cover **customer checkout — module "Extra"** trên gói Combo Giga (`/internet/combo-giga`) — free-test, module chưa có TC chính thức.
@@ -615,3 +616,58 @@ Duplicate Gói bán+Kênh bán, maxLength 4000 ký tự Mô tả card gói, gi�
 - **Vẫn Open, chưa fix**: BUG-005 (P3, Gói tính cước default rỗng — cần BA/QC chốt rule), BUG-013 (P2, Enter không hoạt động ở 4/5 filter field).
 - 0 console error trong toàn bộ session.
 - **Đánh giá tổng quan: 🟡 GO có điều kiện lên production** — 2 rủi ro mất dữ liệu nghiêm trọng nhất đã loại bỏ và confirmed ổn định; các bug còn lại là P2/P3 không chặn nghiệp vụ. Khuyến nghị fix BUG-013 sớm sau release + BA/QC chốt BUG-005 + cân nhắc bổ sung tính năng Xóa bản ghi (vẫn chưa có).
+
+# ── VR-019 (2026-08-11, PARTIAL) — customer web, module FPTID (Đăng nhập/Đăng xuất qua FPT ID) ──
+
+> Captured via **Playwright MCP**. Platform: **web**.
+> ⚠️ Base URL đổi theo yêu cầu user giữa run: **`https://uat.fpt.vn/`** — KHÁC domain chính thức `https://staging.tongdaiwifi.vn/` ghi trong `07_environments/environments.md`. Pre-flight ban đầu chạy trên staging, user yêu cầu đổi ngay sau đó; toàn bộ TC đã chạy đều trên `uat.fpt.vn`. Cần BA/QC xác nhận domain chính thức cho module FPTID trước khi automate.
+> Full detail: `VR-019-2026-08-11/vibe-report.md` + `vibe-log.md` + `mcp-session-log.md`.
+
+## Page: Homepage (uat.fpt.vn/)
+
+| Element | Action Used | Strategy | Value | Verified | TC refs |
+|---------|------------|----------|-------|----------|---------|
+| Nút "Đăng nhập" (header) | click | role+name | `button "Đăng nhập"` | ✅ | TC_10.1, TC_10.7 |
+
+## Page: Login FPT ID (uat.fpt.vn/login) — out-of-scope UI (black-box theo PM)
+
+| Element | Action Used | Strategy | Value | Verified | TC refs |
+|---------|------------|----------|-------|----------|---------|
+| Textbox "Nhập số điện thoại" | verify only | role+name | `textbox "Nhập số điện thoại"` | ✅ (verify visible) | TC_10.1 |
+
+## Navigation Flow
+
+| From | Trigger | To | Verified by |
+|------|---------|-----|------------|
+| uat.fpt.vn/ | click "Đăng nhập" | uat.fpt.vn/login | TC_10.1 |
+| uat.fpt.vn/login | `browser_navigate_back` (chưa xác thực) | uat.fpt.vn/ (chưa đăng nhập, không lỗi) | TC_10.7 |
+
+## Page: Modal "Chọn hình thức đăng nhập" (uat.fpt.vn/login, sau submit SĐT)
+
+| Element | Action Used | Strategy | Value | Verified | TC refs |
+|---------|------------|----------|-------|----------|---------|
+| Submit SĐT | click | role (2nd button sau textbox) | `button` nth=1 | ✅ | TC_10.2 |
+| Nút "Tài khoản FPT ID" | click | role+name | `button "Tài khoản FPT ID"` | ✅ | TC_10.2 |
+| Nút "Tài khoản định danh VNeID" | — | role+name | `button "Tài khoản định danh VNeID"` | ⚠️ Inferred | — |
+
+## Page: FPT ID SSO thật (accounts-stag.fpt.vn/sso/Auth/Identifier?...) — domain khác thật sự
+
+| Element | Action Used | Strategy | Value | Verified | TC refs |
+|---------|------------|----------|-------|----------|---------|
+| Link "Tiếp tục" | click | role+name | `link "Tiếp tục"` | ✅ | TC_10.2 |
+| OTP input (màn "Xác thực tài khoản") | type | css id | `#otp-input` (auto-submit đủ 6 số) | ✅ | TC_10.2 |
+
+## ⚠️ FLAKY (không phải CRITICAL cố định) — HTTP 500 tại callback SSO, lượt 1 3/3 lần, lượt 2 rerun 0/1 lần (PASS)
+
+Lượt 1: sau khi nhập đúng OTP (Account A: 0964633310, OTP staging=123456), redirect callback → `chrome-error://chromewebdata/`, title "staging.fpt.vn", HTTP ERROR 500 — reproducible 3/3 lần thử. Lượt 2 (rerun ~1.5h sau, session mới, theo yêu cầu user): **login thành công, không tái hiện lỗi** — 8/8 TC PASS (xem bảng locator "Homepage ĐÃ đăng nhập" bên dưới). **Kết luận: flaky/transient, không phải deterministic bug** — khuyến nghị theo dõi thêm ở các lần regression sau. Chi tiết: `VR-019-2026-08-11/vibe-report.md`.
+
+## Page: Homepage ĐÃ đăng nhập (uat.fpt.vn/) — capture đầy đủ ở lượt rerun
+
+| Element | Action Used | Strategy | Value | Verified | TC refs |
+|---------|------------|----------|-------|----------|---------|
+| Nút tên tài khoản (thay "Đăng nhập") | verify+click | role+name (dynamic theo account) | `button "<TÊN TÀI KHOẢN>"` (vd "CAO VAN KHANG"/"NGUYỄN VĂN VẬN") — automate nên định vị theo VỊ TRÍ (cùng chỗ nút "Đăng nhập" cũ), không hardcode tên | ✅ | TC_10.2, TC_10.3, TC_10.6 |
+| Dropdown menu tài khoản | click để mở | role dialog | `dialog` chứa paragraph tên + `button "Thông tin tài khoản"` + `button "Đăng xuất"` | ✅ | TC_10.4 |
+| Nút "Đăng xuất" | click | role+name | `button "Đăng xuất"` | ✅ | TC_10.4 |
+| Nút "Thông tin tài khoản" | — | role+name | `button "Thông tin tài khoản"` | ⚠️ Inferred (chưa test action) | — |
+
+**Kết quả cuối: 8/8 TC PASS** (TC_10.1..10.8). Modal "Chọn hình thức đăng nhập" (VNeID/FPT ID) là phát hiện mới ngoài REQ gốc.

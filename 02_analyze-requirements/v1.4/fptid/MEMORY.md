@@ -35,14 +35,14 @@
 ## 4. Scenario Index
 | SC ID | Tên ngắn | Module | DOC Source | Priority | Test Type | Lifecycle | TC Status | Vibe Status | Vibe Date |
 |-------|----------|--------|-----------|----------|-----------|-----------|-----------|-------------|-----------|
-| SC-FPTID-001 | Click "Đăng nhập" điều hướng sang màn login FPT ID | FPTID | DOC-v1.4-17 | P1 | Functional | NEW | ✅ TC_10.1 | ⏳ | — |
-| SC-FPTID-002 | Đăng nhập thành công hiển thị đúng profile tài khoản | FPTID | DOC-v1.4-17 | P1 | Functional | NEW | ✅ TC_10.2 | ⏳ | — |
-| SC-FPTID-003 | Reload trang sau khi đăng nhập vẫn giữ trạng thái đăng nhập | FPTID | DOC-v1.4-17 | P1 | Functional | NEW | ✅ TC_10.3 | ⏳ | — |
-| SC-FPTID-004 | Đăng xuất thành công — UI trở về trạng thái chưa đăng nhập | FPTID | DOC-v1.4-17 | P1 | Functional | NEW | ✅ TC_10.4 | ⏳ | — |
-| SC-FPTID-005 | Sau đăng xuất, reload trang — session không tự phục hồi | FPTID | DOC-v1.4-17 | P1 | Functional | NEW | ✅ TC_10.5 | ⏳ | — |
-| SC-FPTID-006 | Đăng nhập tài khoản FPT ID khác sau khi đã đăng xuất — profile cập nhật đúng, không dính cache tài khoản cũ | FPTID | DOC-v1.4-17 | P2 | Functional | NEW | ✅ TC_10.6 | ⏳ | — |
-| SC-FPTID-007 | Hủy/đóng luồng đăng nhập giữa chừng tại màn FPT ID | FPTID | DOC-v1.4-17 | P2 | Negative | NEW | ✅ TC_10.7 | ⏳ | — |
-| SC-FPTID-008 | Đăng xuất rồi bấm Back trình duyệt — không hiển thị lại trạng thái đăng nhập cũ | FPTID | DOC-v1.4-17 | P2 | Negative | NEW | ✅ TC_10.8 | ⏳ | — |
+| SC-FPTID-001 | Click "Đăng nhập" điều hướng sang màn login FPT ID | FPTID | DOC-v1.4-17 | P1 | Functional | NEW | ✅ TC_10.1 | ✅ PASS | 2026-08-11 |
+| SC-FPTID-002 | Đăng nhập thành công hiển thị đúng profile tài khoản | FPTID | DOC-v1.4-17 | P1 | Functional | NEW | ✅ TC_10.2 | ⚠️ PASS (flaky lần đầu FAIL 3/3, rerun PASS) | 2026-08-11 |
+| SC-FPTID-003 | Reload trang sau khi đăng nhập vẫn giữ trạng thái đăng nhập | FPTID | DOC-v1.4-17 | P1 | Functional | NEW | ✅ TC_10.3 | ✅ PASS | 2026-08-11 |
+| SC-FPTID-004 | Đăng xuất thành công — UI trở về trạng thái chưa đăng nhập | FPTID | DOC-v1.4-17 | P1 | Functional | NEW | ✅ TC_10.4 | ✅ PASS | 2026-08-11 |
+| SC-FPTID-005 | Sau đăng xuất, reload trang — session không tự phục hồi | FPTID | DOC-v1.4-17 | P1 | Functional | NEW | ✅ TC_10.5 | ✅ PASS | 2026-08-11 |
+| SC-FPTID-006 | Đăng nhập tài khoản FPT ID khác sau khi đã đăng xuất — profile cập nhật đúng, không dính cache tài khoản cũ | FPTID | DOC-v1.4-17 | P2 | Functional | NEW | ✅ TC_10.6 | ✅ PASS | 2026-08-11 |
+| SC-FPTID-007 | Hủy/đóng luồng đăng nhập giữa chừng tại màn FPT ID | FPTID | DOC-v1.4-17 | P2 | Negative | NEW | ✅ TC_10.7 | ✅ PASS | 2026-08-11 |
+| SC-FPTID-008 | Đăng xuất rồi bấm Back trình duyệt — không hiển thị lại trạng thái đăng nhập cũ | FPTID | DOC-v1.4-17 | P2 | Negative | NEW | ✅ TC_10.8 | ✅ PASS | 2026-08-11 |
 
 ### 4.1. Source Detail (verbatim quotes — mandatory per `references/quoting-guide.md`)
 
@@ -143,3 +143,9 @@
 | DOC ID | Ngày generate | Tổng TC | File output | Priority | Mode | Techniques | Review Status |
 |--------|--------------|---------|-------------|----------|------|------------|---------------|
 | DOC-v1.4-17 | 2026-08-03 | 8 | `fragments/TC-FPTID-v1.4.xlsx` (sheet `Test Cases`, Mã CN `TC_10`, tiếp nối `TC_09` PHONGGIAODICH) | High:5, Medium:3, Low:0 | standard | N/A | ⏳ |
+
+## 10. Vibe Test Log
+
+| Run ID | Ngày | Scope | Kết quả | Ghi chú |
+|--------|------|-------|---------|---------|
+| VR-019 | 2026-08-11 | 8 TC (TC_10.1..10.8) | **8/8 PASS (kết quả cuối)** | **COMPLETED, với 1 finding flaky cần theo dõi.** Lượt 1: TC_10.2 FAIL 3/3 lần — login nhập đúng OTP (Account A 0964633310) nhưng callback trả về **HTTP ERROR 500** (`chrome-error://`, title "staging.fpt.vn"), chặn 5 TC phụ thuộc. Theo yêu cầu user, đã thử đổi sang `https://beta.fpt.vn/` nhưng domain này SSO redirect sang `accounts.fpt.vn` (không phải `-stag`, nghi production) nên OTP test `123456` bị từ chối — không dùng được, quay lại `uat.fpt.vn`. **Lượt 2 (rerun toàn bộ 8 TC theo yêu cầu user, session mới, ~1.5h sau):** TC_10.2 PASS — login thành công, redirect đúng, profile "CAO VAN KHANG" hiển thị đúng. Toàn bộ 8 TC chạy tiếp PASS hết, gồm cả TC_10.6 (login Account B 0338327090 → profile "NGUYỄN VĂN VẬN", không dính cache Account A). **⚠️ Kết luận: HTTP 500 là lỗi FLAKY/transient ở callback SSO, không phải deterministic 100%** — không nên coi module đã ổn định tuyệt đối, khuyến nghị theo dõi thêm ở các lần regression sau; nếu tái hiện thường xuyên cần log bug P1 kèm bằng chứng cả 2 lượt. **Phát hiện mới ngoài REQ:** (1) modal "Chọn hình thức đăng nhập" (VNeID/FPT ID) xuất hiện giữa bước redirect — chưa có trong REQ-FPTID-001; (2) domain SSO thật = `accounts-stag.fpt.vn` (khác cả `uat.fpt.vn` lẫn `staging.tongdaiwifi.vn`); (3) dropdown tài khoản gồm tên + "Thông tin tài khoản" + "Đăng xuất". **⚠️ Base URL cuối cùng dùng cho 8 PASS = `https://uat.fpt.vn/`** (khác domain chính thức `staging.tongdaiwifi.vn` trong `environments.md`) — cần BA/QC xác nhận domain chính thức. Chi tiết: `08_test-runs/vibe/VR-019-2026-08-11/vibe-report.md`. **Next:** cân nhắc automation với retry-check cho TC_10.2 để phát hiện sớm nếu flaky tái diễn; xác nhận domain chính thức; bổ sung REQ modal chọn hình thức đăng nhập khi `/analyze-requirements --update`. |
